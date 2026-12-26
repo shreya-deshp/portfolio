@@ -29,6 +29,9 @@ export type Project = {
   coverAlt: string;
   meta: [string, string | string[]][];
   files: { label: string; href: string }[];
+  /** Set both to draw attention to the files in the left column. */
+  filesTitle?: string;
+  filesNote?: string;
   sections: Section[];
 };
 
@@ -55,6 +58,8 @@ export const projects: Project[] = [
       ['Platform', 'iOS concept + admin side'],
       ['Made', ['Research + 4 personas', 'Site map', '26 wireframes', 'Hi-fi screens']],
     ],
+    filesTitle: 'MY RESEARCH:',
+    filesNote: 'See my additional research on the left',
     files: [
       { label: 'Site map (Figma)', href: 'https://www.figma.com/design/n71ieBKLNdpyEdme9fxqaa/Trace-Sitemap' },
       { label: 'Low-fi wireframes (Figma)', href: 'https://www.figma.com/design/UqD44bsJ0wN7hKo3Rnpwjt/LowFi-Core-Screens-Trace' },
@@ -781,7 +786,7 @@ export const explanatory = {
 
 /** What each picture card says. Keep the line to one short sentence. */
 export const cards: Record<string, { title: string; tag: string; line: string }> = {
-  trace: { title: 'Trace', tag: 'Mobile app', line: 'Indoor wayfinding with step-free routes.' },
+  trace: { title: 'Trace', tag: 'Personal research', line: 'Indoor wayfinding with step-free routes.' },
   'national-gallery-of-art': { title: 'National Gallery of Art', tag: 'Internship', line: 'AI training for museum staff.' },
   'point-of-departure': { title: 'Point of Departure', tag: 'Brand + web', line: 'Ride updates for charter passengers.' },
   'weather-gov': { title: 'NOAA Redesign', tag: 'Website', line: 'Clearer paths to weather alerts.' },

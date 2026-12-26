@@ -19,12 +19,12 @@ function B({ b }: { b: Block }) {
   return <p><a className="here" href={b.link}>{b.label}</a></p>;
 }
 
-/** "PROJECT OVERVIEW" and "FILES:", as on the original case pages. */
+/** The facts about a project: what it is, who did what, and when. */
 function Overview({ p }: { p: Project }) {
   return (
-    <>
+    <div className="glance">
       <h2 className="label">PROJECT OVERVIEW</h2>
-      <p>{p.blurb}</p>
+      <p className="lead">{p.blurb}</p>
       <dl className="facts">
         {p.meta.map(([t, d]) => (
           <div key={t}>
@@ -33,19 +33,24 @@ function Overview({ p }: { p: Project }) {
           </div>
         ))}
       </dl>
-      {p.files.length > 0 && (
-        <>
-          <h2 className="label">FILES:</h2>
-          <ul className="files">
-            {p.files.map((f) => (
-              <li key={f.href}>
-                <a className="here" href={f.href} target="_blank" rel="noreferrer">{f.label.replace(/\s*\(.*\)$/, '')} ↗<span className="sr"> (opens in a new tab)</span></a>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-    </>
+    </div>
+  );
+}
+
+/** A project's own files. `filesTitle` puts them in a box, for work whose research is worth opening. */
+function Files({ p }: { p: Project }) {
+  if (!p.files.length) return null;
+  return (
+    <div className={p.filesTitle ? 'filebox research' : 'filebox'}>
+      <h2 className="label">{p.filesTitle ?? 'FILES:'}</h2>
+      <ul className="files">
+        {p.files.map((f) => (
+          <li key={f.href}>
+            <a className="here" href={f.href} target="_blank" rel="noreferrer">{f.label.replace(/\s*\(.*\)$/, '')} ↗<span className="sr"> (opens in a new tab)</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -80,6 +85,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
   const jump = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     const el = document.getElementById(id);
+    e.currentTarget.closest('details')?.removeAttribute('open');
     el?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
     el?.focus({ preventScroll: true });
   };
@@ -91,23 +97,39 @@ export function CaseStudy({ project: p }: { project: Project }) {
     </Link>
   );
 
-  const right = (
+  const contents = (
+    <ol>{p.sections.map((s) => <li key={s.id}><a href={`#${s.id}`} onClick={jump(s.id)} aria-current={here === s.id ? 'location' : undefined}>{s.title}</a></li>)}</ol>
+  );
+
+  // Left: what you use to find things (files, then sections). Right: ways to other pages.
+  const left = (
     <>
-      <nav className="pager" aria-label="More projects">{step(next, 'Next →')}{step(prev, '← Back', true)}</nav>
+      <Files p={p} />
       <nav className="toc" aria-label="Table of contents">
         <h2 className="label">Table of Contents:</h2>
-        <ol>{p.sections.map((s) => <li key={s.id}><a href={`#${s.id}`} onClick={jump(s.id)} aria-current={here === s.id ? 'location' : undefined}>{s.title}</a></li>)}</ol>
+        {contents}
       </nav>
     </>
   );
 
+  const right = <nav className="pager" aria-label="More projects">{step(next, 'Next →')}{step(prev, '← Back', true)}</nav>;
+
   return (
-    <Frame kind="case" left={<Overview p={p} />} right={right}>
+    <Frame kind="case" left={left} right={right}>
       <div ref={bar} className="progress" aria-hidden="true" />
       <h1 className="title" tabIndex={-1}>{p.heading}</h1>
       <figure className="hero"><Img name={p.cover} alt={p.coverAlt} eager /></figure>
       {p.headline && <p className="headline">{p.headline}</p>}
-      <div className="meta-inline"><Overview p={p} /></div>
+      {p.filesNote && <p className="pointer"><span aria-hidden="true">←</span> {p.filesNote}</p>}
+      <Overview p={p} />
+      {/* Narrow screens have no left column, so the files and the section list sit here. */}
+      <div className="narrow-only">
+        <Files p={p} />
+        <details className="jump">
+          <summary>Table of Contents</summary>
+          {contents}
+        </details>
+      </div>
       {p.sections.map((s) => (
         <section key={s.id} id={s.id} tabIndex={-1} aria-labelledby={`${s.id}-h`}>
           <h2 className="sub-head" id={`${s.id}-h`}>{s.title}</h2>

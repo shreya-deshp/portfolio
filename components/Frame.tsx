@@ -24,7 +24,7 @@ export function Frame({ kind = '', left, right, children }: { kind?: string; lef
   return (
     <div className={`columns ${kind}`}>
       <Brand />
-      <aside className="left" aria-label={kind === 'case' ? 'Project overview' : 'Profile'}>
+      <aside className="left" aria-label={kind === 'case' ? 'Project files and contents' : 'Profile'}>
         <div className="side">{left}</div>
         <Clock />
       </aside>

@@ -28,7 +28,7 @@ function Profile({ links = true, more = false }: { links?: boolean; more?: boole
 }
 
 /** Home: three picked projects, then the two ways in. */
-const picked = ['trace', 'pre-faint', 'national-gallery-of-art'].map((slug) => projects.find((p) => p.slug === slug)!);
+const picked = ['pre-faint', 'trace', 'national-gallery-of-art'].map((slug) => projects.find((p) => p.slug === slug)!);
 
 export function Home() {
   const go = useGo();

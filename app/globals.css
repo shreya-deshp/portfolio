@@ -127,7 +127,6 @@ figure.hero img { max-height: 82vh; object-fit: contain; }
 figure.hero img { width: 100%; }
 .case section { border-top: 1px solid var(--rule); padding: 24px 0 14px; }
 .case section:first-of-type { border-top: 0; padding-top: 6px; }
-.headline + .meta-inline + section { padding-top: 6px; }
 .case section h3, .prose h3 { margin: 22px 0 14px; }
 figcaption { color: var(--muted); margin-top: 8px; }
 blockquote { border-left: 3px solid var(--red); padding-left: 13px; font-weight: 700; }
@@ -144,12 +143,50 @@ blockquote { border-left: 3px solid var(--red); padding-left: 13px; font-weight:
 .pager.bottom { flex-direction: row; justify-content: space-between; border-top: 1px solid var(--rule); border-bottom: 0; padding-top: 18px; }
 .toc .label { margin-bottom: 30px; }
 .toc a[aria-current] { color: var(--red-text); font-weight: 700; }
-.meta-inline { display: none; }
 .job { border-top: 1px solid var(--rule); padding: 18px 0 4px; }
 .job:first-of-type { border-top: 0; padding-top: 0; }
 .job h2 { margin-bottom: 4px; }
 .button { display: inline-block; padding: 7px 14px; border: 1px solid var(--ink); border-bottom-width: 2px; border-radius: 3px; font-weight: 700; }
 .email { font-size: var(--name); font-weight: 700; }
+
+/* case study reading: the same words and type sizes, with room around them */
+.case .center { counter-reset: part; }
+.case .center :is(p, li, dd) { line-height: 1.75; }
+.case .center section > :is(p, ul, ol) { max-width: 70ch; }
+.case .center section { counter-increment: part; border-top: 1px solid var(--rule); padding: 52px 0 28px; }
+.case .center section:first-of-type { border-top: 0; padding-top: 44px; }
+.case .sub-head { margin-bottom: 26px; }
+.case .sub-head::before { content: counter(part, decimal-leading-zero); display: block; margin-bottom: 8px; font-size: var(--body); color: var(--muted); }
+.case .center section h3 { margin: 40px 0 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--red-text); }
+.case .center section p { margin-bottom: 18px; }
+.case .center section ul { padding-left: 1.4em; margin-bottom: 22px; }
+.case .center section li { margin-bottom: 8px; }
+.case .center section li::marker { color: var(--red); }
+.case .center section figure { margin: 30px 0 34px; }
+.case .center section blockquote { margin: 28px 0; padding: 4px 0 4px 18px; line-height: 1.75; }
+.case .rows { margin-bottom: 26px; }
+.case .rows > div { padding: 14px 0; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 20px; }
+.case .rows dt { line-height: 1.75; }
+.case .swatches li { line-height: 1.6; margin: 0; }
+.glance { background: #f1f1e8; border-radius: 6px; padding: 20px; }
+.glance .label { margin-bottom: 12px; }
+.glance .lead { font-size: var(--name); margin: 0 0 20px; }
+.case .center .glance .lead { line-height: 1.5; }
+.glance .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px 24px; margin: 0; }
+.glance .facts > div { padding: 12px 0 0; }
+.pointer { font-weight: 700; color: var(--blue); margin: 0 0 18px; }
+.pointer span { display: inline-block; animation: drift .7s ease-in-out infinite alternate; }
+.left .filebox { margin-bottom: 30px; }
+.left .filebox .label { margin-bottom: 14px; }
+.left .filebox .files { margin: 0; }
+.filebox .files li:last-child { margin-bottom: 0; }
+.filebox.research { border: 2px solid var(--blue); border-radius: 6px; padding: 14px; }
+.filebox.research .label { color: var(--blue); }
+.left .toc .label { margin-bottom: 14px; }
+.toc li { margin-bottom: 6px; line-height: 1.4; }
+.toc ol { list-style: decimal-leading-zero; }
+.right .pager { border-bottom: 0; }
+.narrow-only { display: none; }
 
 /* shortcuts panel */
 .help { border: 1px solid var(--ink); border-radius: 8px; padding: 0; background: var(--paper); color: var(--ink); width: min(380px, calc(100vw - 32px)); }
@@ -237,6 +274,16 @@ html.routing::view-transition-old(root), html.routing::view-transition-new(root)
 }
 
 @media (max-width: 760px) {
+  .narrow-only { display: block; margin-top: 18px; }
+  .pointer { display: none; }
+  .narrow-only .filebox { margin-bottom: 14px; }
+  .narrow-only .filebox:not(.research) { border-top: 1px solid var(--rule); padding-top: 14px; }
+  .jump { border: 1px solid var(--ink); border-radius: 6px; padding: 0 14px; }
+  .jump summary { padding: 12px 0; font-weight: 700; cursor: pointer; }
+  .jump ol { list-style: decimal-leading-zero; margin-bottom: 12px; }
+  .jump li { line-height: 1.4; }
+  .jump a { display: inline-block; padding: 5px 0; }
+  .case .rows > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   :root { --head: 58px; }
   html { scroll-padding-top: calc(var(--head) + 8px); }
   .columns { display: block; min-height: 0; }
@@ -249,13 +296,12 @@ html.routing::view-transition-old(root), html.routing::view-transition-new(root)
   .right .side { display: none; }
   .clock { display: none; }
   .updated { text-align: left; padding: 0 0 20px; margin: 0; }
-  .columns { display: flex; flex-direction: column; }
+  .columns { display: flex; flex-direction: column; align-items: stretch; }
   .columns > .right { order: 2; }
   .center { padding: 24px var(--pad) 30px; }
   .case > .left, .prose > .left:not(:has(.label)) { display: none; }
   .case > .center { padding-top: calc(var(--head) + 18px); }
   .prose > .left:not(:has(.label)) + .right + .center { padding-top: calc(var(--head) + 18px); }
-  .meta-inline { display: block; border-top: 1px solid var(--rule); padding-top: 18px; }
   .pages { display: none; position: fixed; top: var(--head); left: 0; right: 0; z-index: 12; max-height: calc(100vh - var(--head)); overflow: auto; background: var(--paper); border-bottom: 1px solid var(--ink); padding: 0 var(--pad) 14px; }
   .pages.open { display: block; }
   .pages .sub { display: none; }
