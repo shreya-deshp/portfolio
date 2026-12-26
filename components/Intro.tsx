@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { nav, site } from '@/lib/site';
 import { Kinetic } from './Kinetic';
+import { Mark } from './Mark';
 import { reducedMotion, store, useGo } from './nav';
 
 const root = () => document.documentElement;
@@ -19,7 +20,7 @@ export function Intro() {
     root().classList.remove('intro', 'intro-leaving');
     leaving.current = false;
     const heading = box.current?.contains(document.activeElement) ? document.querySelector<HTMLElement>('main h1') : null;
-    box.current?.querySelectorAll<HTMLElement>('[data-l]').forEach((l) => l.getAnimations().forEach((a) => a.cancel()));
+    box.current?.querySelectorAll<HTMLElement>('[data-l], .intro-mark').forEach((l) => l.getAnimations().forEach((a) => a.cancel()));
     document.getElementById('page')?.removeAttribute('inert');
     heading?.focus({ preventScroll: true });
     store.set('introSeen', '1', true);
@@ -47,6 +48,17 @@ export function Intro() {
         { duration: 720, delay: i * 14, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' },
       );
     });
+    // The logo travels with the name.
+    const big = box.current?.querySelector('.intro-mark');
+    const small = document.querySelector('.brand .mark');
+    if (big && small) {
+      const a = big.getBoundingClientRect();
+      const b = small.getBoundingClientRect();
+      runs.push(big.animate(
+        [{ transform: 'none' }, { transform: `translate(${b.x - a.x}px, ${b.y - a.y}px) scale(${b.width / a.width})` }],
+        { duration: 720, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' },
+      ));
+    }
     Promise.all(runs.map((r) => r?.finished)).then(finish, finish);
   }, [finish]);
 
@@ -79,6 +91,7 @@ export function Intro() {
   return (
     <div ref={box} className="intro-screen" role="dialog" aria-modal="true" aria-label="Introduction" onClick={(e) => { if (!(e.target as Element).closest('a, button')) leave(); }}>
       <div className="intro-bg" />
+      <Mark className="intro-mark" />
       <p className="intro-name">
         <Kinetic text={first} base={300} peak={900} radius={220} />
         <Kinetic text={last} base={300} peak={900} radius={220} />

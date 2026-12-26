@@ -53,7 +53,11 @@ a.here { color: var(--blue); font-weight: 700; text-decoration-color: #bfbfba; }
 /* name */
 .masthead { position: fixed; top: 29px; left: var(--pad); width: calc(25% - 3 * var(--pad)); z-index: 10; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; view-transition-name: masthead; }
 .brand { font-size: var(--name); font-weight: 700; line-height: 1.2; text-decoration: none; overflow-wrap: normal; }
-.brand { white-space: nowrap; }
+.brand { white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.brand .mark { width: 24px; flex: none; color: var(--red); }
+.signoff { display: block; width: 34px; margin: 48px auto 0; color: var(--red); }
+.intro-mark { position: relative; display: block; align-self: flex-start; width: min(14vw, 13vh); margin: 0 0 18px; color: var(--red); transform-origin: 0 0; }
+@media (min-width: 761px) and (max-width: 1000px) { .brand { flex-direction: column; align-items: flex-start; gap: 6px; } }
 .brand [data-l] { display: inline-block; white-space: pre; line-height: .98; }
 .case .brand { text-decoration: underline; text-underline-offset: 3px; }
 .menu-btn { display: none; }

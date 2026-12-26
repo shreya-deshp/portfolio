@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { createContext, useContext, useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { explanatory, playground, projects } from '@/lib/projects';
 import { nav, site } from '@/lib/site';
+import { Mark } from './Mark';
 import { reducedMotion, useGo } from './nav';
 
 export type ShellState = {
@@ -32,7 +33,7 @@ export function Frame({ kind = '', left, right, children }: { kind?: string; lef
         {right && <div className="side">{right}</div>}
         <p className="updated">Last Updated {site.updated}</p>
       </aside>
-      <main id="main" className="center">{children}</main>
+      <main id="main" className="center">{children}<Mark className="signoff" /></main>
     </div>
   );
 }
@@ -44,6 +45,7 @@ function Brand() {
     <header className="masthead">
       <a className="brand" href="/" onClick={home}>
         <span className="sr">{name} PORTFOLIO</span>
+        <Mark />
         <span aria-hidden="true">{[...name].map((c, i) => <span key={i} data-l>{c}</span>)}</span>
       </a>
       <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="nav" onClick={toggleMenu}>{menu ? 'Close' : 'Menu'}</button>
