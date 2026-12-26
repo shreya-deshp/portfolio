@@ -91,9 +91,11 @@ export function Intro() {
   return (
     <div ref={box} className="intro-screen" role="dialog" aria-modal="true" aria-label="Introduction" onClick={(e) => { if (!(e.target as Element).closest('a, button')) leave(); }}>
       <div className="intro-bg" />
-      <Mark className="intro-mark" />
       <p className="intro-name">
-        <Kinetic text={first} base={300} peak={900} radius={220} />
+        <span className="intro-first">
+          <Mark className="intro-mark" />
+          <Kinetic text={first} base={300} peak={900} radius={220} />
+        </span>
         <Kinetic text={last} base={300} peak={900} radius={220} />
       </p>
       <div className="intro-fade intro-route" aria-hidden="true"><span /><i /></div>
