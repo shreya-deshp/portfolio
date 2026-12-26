@@ -106,7 +106,7 @@ async def main():
     ok(await p.title()=='Shreya Deshpande Portfolio','home tab title')
     await p.keyboard.press('w'); await settle(p)
     ok(await p.locator('main .card').count()==6,'UX design lists every project')
-    await p.locator('#nav .sub a',has_text='Pre-Faint').click(); await p.wait_for_timeout(1500)
+    await p.locator('#nav .sub a',has_text='EpiMonitor').click(); await p.wait_for_timeout(1500)
     ok(await p.evaluate("document.activeElement.id")=='p-pre-faint' and path(p)=='/work/','page list scrolls to card')
     await p.keyboard.press('h'); await settle(p)
     ok(await p.locator('main .card').count()==3,'home shows three picked projects')
