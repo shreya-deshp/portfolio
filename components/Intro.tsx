@@ -48,14 +48,14 @@ export function Intro() {
         { duration: 720, delay: i * 14, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' },
       );
     });
-    // The logo travels with the name.
+    // The logo travels with the name, turning from black to the header's color.
     const big = box.current?.querySelector('.intro-mark');
     const small = document.querySelector('.brand .mark');
     if (big && small) {
       const a = big.getBoundingClientRect();
       const b = small.getBoundingClientRect();
       runs.push(big.animate(
-        [{ transform: 'none' }, { transform: `translate(${b.x - a.x}px, ${b.y - a.y}px) scale(${b.width / a.width})` }],
+        [{ transform: 'none' }, { transform: `translate(${b.x - a.x}px, ${b.y - a.y}px) scale(${b.width / a.width})`, color: getComputedStyle(small).color }],
         { duration: 720, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' },
       ));
     }
