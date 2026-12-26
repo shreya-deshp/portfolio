@@ -39,11 +39,11 @@ export function Frame({ kind = '', left, right, children }: { kind?: string; lef
 
 function Brand() {
   const { home, menu, toggleMenu } = useContext(ShellContext);
-  const name = `${site.name} Portfolio`.toUpperCase();
+  const name = site.name.toUpperCase();
   return (
     <header className="masthead">
       <a className="brand" href="/" onClick={home}>
-        <span className="sr">{name}</span>
+        <span className="sr">{name} PORTFOLIO</span>
         <span aria-hidden="true">{[...name].map((c, i) => <span key={i} data-l>{c}</span>)}</span>
       </a>
       <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="nav" onClick={toggleMenu}>{menu ? 'Close' : 'Menu'}</button>

@@ -24,20 +24,24 @@ function Overview({ p }: { p: Project }) {
     <>
       <h2 className="label">PROJECT OVERVIEW</h2>
       <p>{p.blurb}</p>
-      {p.meta.map(([t, d]) => <p key={t}><strong>{t}</strong>: {d}</p>)}
+      <dl className="facts">
+        {p.meta.map(([t, d]) => (
+          <div key={t}>
+            <dt>{t}</dt>
+            {(Array.isArray(d) ? d : [d]).map((x) => <dd key={x}>{x}</dd>)}
+          </div>
+        ))}
+      </dl>
       {p.files.length > 0 && (
         <>
           <h2 className="label">FILES:</h2>
-          {p.files.map((f) => {
-            const name = f.label.replace(/\s*\(.*\)$/, '');
-            const lower = name.charAt(0).toLowerCase() + name.slice(1);
-            return (
-              <p key={f.href}>
-                Find the <strong>{lower}</strong>{' '}
-                <a className="here" href={f.href} target="_blank" rel="noreferrer">HERE<span className="sr">: {lower} (opens in a new tab)</span></a>
-              </p>
-            );
-          })}
+          <ul className="files">
+            {p.files.map((f) => (
+              <li key={f.href}>
+                <a className="here" href={f.href} target="_blank" rel="noreferrer">{f.label.replace(/\s*\(.*\)$/, '')} ↗<span className="sr"> (opens in a new tab)</span></a>
+              </li>
+            ))}
+          </ul>
         </>
       )}
     </>

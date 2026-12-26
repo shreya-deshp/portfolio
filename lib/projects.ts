@@ -26,7 +26,7 @@ export type Project = {
   when: string;
   cover: string;
   coverAlt: string;
-  meta: [string, string][];
+  meta: [string, string | string[]][];
   files: { label: string; href: string }[];
   sections: Section[];
 };
@@ -38,7 +38,7 @@ export const projects: Project[] = [
     slug: 'trace',
     title: 'Trace: an AR wayfinding app',
     short: 'Trace',
-    blurb: 'Indoor wayfinding that helps people feel sure of where they are. A 2D map first, AR as an option, and step-free routes built in.',
+    blurb: 'Find your way inside unfamiliar buildings.',
     name: "Trace: An AR Wayfinding App",
     heading: "TRACE",
     headline: "Trace: Indoor Wayfinding Case Study",
@@ -49,10 +49,10 @@ export const projects: Project[] = [
     cover: 'trace-screens',
     coverAlt: 'Three Trace phone screens: a destination card with step-free and stairs routes, a 2D map with a route, and AR arrows down a hallway.',
     meta: [
-      ['Role', 'UX/UI designer (solo project)'],
-      ['Timeline', 'May 2025 – September 2026'],
-      ['Platform', 'iOS concept with an admin side'],
-      ['Deliverables', 'Research model, four personas, site map, 26 low-fi wireframes, hi-fi screens'],
+      ['Role', 'UX/UI designer, solo'],
+      ['When', 'May 2025 – Sep 2026'],
+      ['Platform', 'iOS concept + admin side'],
+      ['Made', ['Research + 4 personas', 'Site map', '26 wireframes', 'Hi-fi screens']],
     ],
     files: [
       { label: 'Site map (Figma)', href: 'https://www.figma.com/design/n71ieBKLNdpyEdme9fxqaa/Trace-Sitemap' },
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     slug: 'national-gallery-of-art',
     title: 'National Gallery of Art: AI training program',
     short: 'National Gallery of Art',
-    blurb: 'A ten-week internship: staff interviews, a five-tier AI maturity framework, and a training site that meets people at their own level.',
+    blurb: 'AI training that meets staff where they are.',
     name: "The National Gallery of Art: AI Training Program",
     heading: "The National Gallery of Art",
     headline: "AI Training Program",
@@ -145,10 +145,10 @@ export const projects: Project[] = [
     cover: 'nga-ui',
     coverAlt: 'Four screens of the NGA AI training site: homepage, self-assessment, learning dashboard and FAQ.',
     meta: [
-      ['Role', 'Digital Services Intern, Technology & Digital Services'],
-      ['Timeline', 'June 1 – August 10, 2026'],
-      ['Team', 'Independent designer and researcher, supervised by Emily Black'],
-      ['Deliverables', 'Use case analysis, five-tier framework, team norms, site map, 14 low-fi wireframes, final designs'],
+      ['Role', 'Digital Services Intern'],
+      ['When', 'Jun – Aug 2026'],
+      ['Team', 'Solo, supervised by Emily Black'],
+      ['Made', ['Five-tier framework', 'Site map', '14 wireframes', 'Final designs']],
     ],
     files: [
       { label: 'Site map (Figma)', href: 'https://www.figma.com/design/DBX3r0CfPX7XmIuACXm0iY/NGA-TDS-AI-Training-Program--Sitemap' },
@@ -220,7 +220,7 @@ export const projects: Project[] = [
     slug: 'point-of-departure',
     title: 'Point of Departure: is your ride coming?',
     short: 'Point of Departure',
-    blurb: 'A brand identity and a no-download trip page for a Virginia charter ride company, so a 3 AM passenger knows the ride is still on.',
+    blurb: 'So a 3 AM passenger knows the ride is still on.',
     name: "Point of Departure",
     heading: "Point of Departure",
     headline: "Is your ride coming?",
@@ -231,9 +231,9 @@ export const projects: Project[] = [
     cover: 'pod-social',
     coverAlt: 'Point of Departure social post in deep brown: “We’ll be there.” with a photo of a driver.',
     meta: [
-      ['Role', 'Designer (ART 3565, Virginia Tech)'],
-      ['Client', 'Point of Departure, a charter ride company. Concept only; not delivered or launched.'],
-      ['Deliverables', 'Visual identity, trip-page prototype, two rounds of testing'],
+      ['Role', 'Designer, ART 3565'],
+      ['Client', 'Concept only, not launched'],
+      ['Made', ['Visual identity', 'Trip-page prototype', 'Two rounds of testing']],
     ],
     files: [{ label: 'Clickable prototype (Figma)', href: 'https://www.figma.com/proto/u7VuVXGLdjw8kLJEM3PlvB/HiFis-POD' }],
     sections: [
@@ -288,7 +288,7 @@ export const projects: Project[] = [
     slug: 'weather-gov',
     title: 'Weather.gov redesign (NOAA)',
     short: 'Weather.gov',
-    blurb: 'Untangling a government weather site: information architecture, a consistent component system, and clearer paths to alerts.',
+    blurb: 'Clearer paths through a government weather site.',
     name: "NOAA (National Oceanic and Atmospheric Administration)",
     heading: "WEATHER.GOV",
     home: 'Untangling a government weather site: information architecture, a consistent component system, and clearer paths to alerts.',
@@ -298,8 +298,8 @@ export const projects: Project[] = [
     cover: 'noaa-after-home',
     coverAlt: 'Redesigned National Weather Service homepage with a navy navigation bar and temperature map.',
     meta: [
-      ['Scope', 'Landing page, footer, news page, sitemap'],
-      ['Goal', 'Remove redundant links while following brand guidelines'],
+      ['Scope', ['Landing page', 'Footer', 'News page', 'Sitemap']],
+      ['Goal', 'Fewer redundant links, same brand rules'],
     ],
     files: [
       { label: 'Clickable prototype (Figma)', href: 'https://www.figma.com/proto/NN3alV5LneTMbN0RnpAfKx/Weather.gov-Redesign--Handoff-?node-id=347-1098' },
@@ -350,7 +350,7 @@ export const projects: Project[] = [
     slug: 'pre-faint',
     title: 'Pre-Faint Interface',
     short: 'Pre-Faint',
-    blurb: 'A team concept that pairs a heart monitor with a phone, warns people before they faint, and alerts trusted contacts if they don’t respond.',
+    blurb: 'Warns people before they faint.',
     name: "Pre-Faint Interface",
     heading: "Pre-Faint Interface",
     home: 'A team concept that pairs a heart monitor with a phone, warns people before they faint, and alerts trusted contacts if they don’t respond.',
@@ -360,10 +360,10 @@ export const projects: Project[] = [
     cover: 'pf-cover',
     coverAlt: 'Three Pre-Faint screens: connecting a wearable, the home screen with live heart rate, and choosing a condition.',
     meta: [
-      ['Course', 'CS 3724, Human-Computer Interaction'],
-      ['My role', 'Design lead: site map, prototype, interface theme'],
-      ['Team', 'Shreya Deshpande, Yuli Cai, Sabina Borjes, Ximena Gomez De Dios, Eva Ellis'],
-      ['Status', 'Student concept. Not a medical device and not clinically tested.'],
+      ['My role', ['Design lead', 'Site map, prototype, theme']],
+      ['Course', 'CS 3724, HCI'],
+      ['Team', ['Shreya Deshpande', 'Yuli Cai', 'Sabina Borjes', 'Ximena Gomez De Dios', 'Eva Ellis']],
+      ['Status', 'Student concept. Not a medical device, not clinically tested.'],
     ],
     files: [],
     sections: [

@@ -26,13 +26,11 @@ export function ProjectCard({ p, n, eager, jump = true, wide }: { p: Project; n:
     go(href, e.currentTarget.closest('article')?.querySelector<HTMLElement>('figure'));
   };
   return (
-    <article className={`card linked${wide ? ' wide' : ''}`} id={jump ? `p-${p.slug}` : undefined} tabIndex={-1}>
+    <article className={`card linked${wide ? ' wide' : ''}`} id={jump ? `p-${p.slug}` : undefined} tabIndex={-1} data-cursor="View case →">
       <CardTop n={n} tag={card.tag} />
-      {/* The picture repeats the title link, so it stays out of the tab order. */}
-      <Link href={href} onClick={open} data-cursor="View case →" tabIndex={-1} aria-hidden="true">
-        <figure><Img name={p.cover} alt="" eager={eager} /></figure>
-      </Link>
+      <figure><Img name={p.cover} alt="" eager={eager} /></figure>
       <span className="sr">{p.coverAlt}</span>
+      {/* This link is stretched over the whole card. */}
       <h2><Link href={href} onClick={open}>{card.title}</Link></h2>
       <p>{card.line}</p>
     </article>

@@ -8,7 +8,7 @@ import { Frame } from './Frame';
 import { useGo } from './nav';
 import { CardTop, Img, ProjectCard } from './ProjectCard';
 
-function Profile({ links = true }: { links?: boolean }) {
+function Profile({ links = true, more = false }: { links?: boolean; more?: boolean }) {
   const go = useGo();
   const link = (href: string) => (e: React.MouseEvent) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go(href); };
   return (
@@ -16,6 +16,7 @@ function Profile({ links = true }: { links?: boolean }) {
       <h2 className="label olive">PROFILE</h2>
       <p>Hi!</p>
       <p>I’m Shreya Deshpande, a <strong>graphic design + HCI + advertising student</strong> at Virginia Tech.</p>
+      {more && <p><Link className="more" href="/about/" onClick={link('/about/')}>Learn more <span aria-hidden="true">→</span></Link></p>}
       {links && (
         <>
           <p className="gap"><Link className="red" href="/contact/" onClick={link('/contact/')}>CONTACT</Link></p>
@@ -27,14 +28,16 @@ function Profile({ links = true }: { links?: boolean }) {
 }
 
 /** Home: three picked projects, then the two ways in. */
+const picked = ['trace', 'pre-faint', 'national-gallery-of-art'].map((slug) => projects.find((p) => p.slug === slug)!);
+
 export function Home() {
   const go = useGo();
   const door = (href: string) => (e: React.MouseEvent) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go(href); };
   return (
-    <Frame left={<Profile />}>
+    <Frame left={<Profile more />}>
       <h1 className="title" tabIndex={-1}>SELECTED WORK</h1>
       <div className="cards">
-        {projects.slice(0, 3).map((p, i) => <ProjectCard key={p.slug} p={p} n={i + 1} eager={i === 0} wide={i === 0} jump={false} />)}
+        {picked.map((p, i) => <ProjectCard key={p.slug} p={p} n={i + 1} eager={i === 0} wide={i === 0} jump={false} />)}
       </div>
       <p className="doors">
         <Link className="button" href="/work/" onClick={door('/work/')}>All UX design →</Link>
@@ -155,7 +158,7 @@ export function Contact() {
         <div>
           <dt>Email</dt>
           <dd>
-            <a className="email" href={`mailto:${site.email}`}>{site.email}</a>{' '}
+            <a className="here email" href={`mailto:${site.email}`}>{site.email}</a>{' '}
             <button type="button" className="button" onClick={copy} aria-label="Copy email">Copy</button>{' '}
             <span role="status">{state}</span>
           </dd>

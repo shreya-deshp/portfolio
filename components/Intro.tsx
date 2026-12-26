@@ -39,8 +39,11 @@ export function Intro() {
       const a = letter.getBoundingClientRect();
       const b = targets[i]?.getBoundingClientRect();
       if (!b) return null;
+      // Both letters share a font and line height, so one scale fits them; weight eases to the header's.
+      const end = getComputedStyle(targets[i]);
+      const scale = parseFloat(end.fontSize) / parseFloat(getComputedStyle(letter).fontSize);
       return letter.animate(
-        [{ transform: 'none' }, { transform: `translate(${b.x - a.x}px, ${b.y - a.y}px) scale(${b.width / a.width}, ${b.height / a.height})`, color: 'var(--ink)' }],
+        [{ transform: 'none' }, { transform: `translate(${b.x - a.x}px, ${b.y - a.y}px) scale(${scale})`, fontWeight: end.fontWeight, color: end.color }],
         { duration: 720, delay: i * 14, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' },
       );
     });

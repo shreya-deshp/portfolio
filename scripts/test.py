@@ -68,7 +68,7 @@ async def main():
     # history + cards + case study
     await p.go_back(); await settle(p); ok(path(p)=='/about/','back button')
     await p.go_forward(); await settle(p); ok(path(p)=='/work/','forward button')
-    await p.locator('#p-trace figure').hover(); await p.wait_for_timeout(500); await p.screenshot(path='/tmp/s_hover.png')
+    await p.locator('#p-trace').hover(); await p.wait_for_timeout(500); await p.screenshot(path='/tmp/s_hover.png')
     ok(await p.evaluate("document.documentElement.dataset.cursorState")=='label','cursor label over card')
     await p.mouse.move(60,700); await p.wait_for_timeout(400)
     ok(await p.evaluate("[document.documentElement.dataset.cursorState, document.querySelector('.cursor-ring span').textContent]")==['',''],'plain dot and ring over blank space')
@@ -76,6 +76,13 @@ async def main():
     await p.locator('nav#nav a.page').first.hover(); await p.wait_for_timeout(300)
     ok(await p.evaluate("document.documentElement.dataset.cursorState")=='link','ring grows over links')
     await p.locator('#p-trace h2 a').click(); await settle(p); ok(path(p)=='/work/trace/','card opens case')
+    await p.go_back(); await settle(p)
+    for part in ['figure','.card-top','p:not(.card-top)']:
+        box=await p.locator(f'#p-trace {part}').bounding_box()
+        await p.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2); await settle(p)
+        ok(path(p)=='/work/trace/',f'whole card opens case ({part})')
+        await p.go_back(); await settle(p)
+    await p.locator('#p-trace h2 a').click(); await settle(p)
     await p.screenshot(path='/tmp/s_case.png')
     await p.get_by_role('link',name='Iterations',exact=True).click(); await p.wait_for_timeout(1200)
     ok(await p.evaluate("document.activeElement.id")=='iterations','TOC moves focus')
