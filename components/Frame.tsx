@@ -33,7 +33,7 @@ export function Frame({ kind = '', left, right, children }: { kind?: string; lef
         {right && <div className="side">{right}</div>}
         <p className="updated">Last Updated {site.updated}</p>
       </aside>
-      <main id="main" className="center">{children}<Mark className="signoff" /></main>
+      <main id="main" className="center">{children}</main>
     </div>
   );
 }
