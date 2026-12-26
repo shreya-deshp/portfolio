@@ -1,8 +1,8 @@
 'use client';
 import { createContext, useContext } from 'react';
 
-/** Route changes, with an optional element that expands into the next page's hero image. */
-export const GoContext = createContext<(href: string, from?: HTMLElement | null) => void>(() => {});
+/** Route changes. `from` expands into the next page's hero image; `back` sends the route line the other way. */
+export const GoContext = createContext<(href: string, from?: HTMLElement | null, back?: boolean) => void>(() => {});
 export const useGo = () => useContext(GoContext);
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const store = {

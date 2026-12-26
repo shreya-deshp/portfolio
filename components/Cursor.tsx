@@ -28,7 +28,9 @@ export function Cursor({ enabled, path }: { enabled: boolean; path: string }) {
       const text = t?.closest('input, textarea, select, dialog, [contenteditable="true"]');
       // The state lives in data-cursor-state: data-cursor is reserved for elements that carry a label.
       root.dataset.cursorState = text ? 'off' : tagged ? 'label' : t?.closest('a, button, summary') ? 'link' : '';
-      if (label.current) label.current.textContent = tagged?.dataset.cursor ?? '';
+      if (!label.current) return;
+      label.current.textContent = tagged?.dataset.cursor ?? '';
+      if (tagged) ring.current?.style.setProperty('--w', `${Math.max(118, label.current.offsetWidth + 28)}px`);
     };
     const move = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;

@@ -8,7 +8,7 @@ import { Frame } from './Frame';
 import { useGo } from './nav';
 import { Img, ProjectCard } from './ProjectCard';
 
-function Profile() {
+function Profile({ brief = false }: { brief?: boolean }) {
   const go = useGo();
   const link = (href: string) => (e: React.MouseEvent) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go(href); };
   return (
@@ -16,9 +16,13 @@ function Profile() {
       <h2 className="label olive">PROFILE</h2>
       <p>Hi!</p>
       <p>I’m Shreya Deshpande, a <strong>graphic design + HCI + advertising student</strong> at Virginia Tech who loves creating clear, thoughtful, user-centered design.</p>
-      <p>I’m focused on how people actually think, feel, and interact with brands, and I love turning it into <strong>design that feels intuitive, human, and visually meaningful</strong>. Whether I’m building brand systems, crafting interfaces, or refining tiny details, I care most about making design that works for the people who use it.</p>
-      <p className="gap"><Link className="red" href="/contact/" onClick={link('/contact/')}>CONTACT</Link></p>
-      <p><Link className="red" href="/resume/" onClick={link('/resume/')}>RESUME</Link></p>
+      {!brief && (
+        <>
+          <p>I’m focused on how people actually think, feel, and interact with brands, and I love turning it into <strong>design that feels intuitive, human, and visually meaningful</strong>. Whether I’m building brand systems, crafting interfaces, or refining tiny details, I care most about making design that works for the people who use it.</p>
+          <p className="gap"><Link className="red" href="/contact/" onClick={link('/contact/')}>CONTACT</Link></p>
+          <p><Link className="red" href="/resume/" onClick={link('/resume/')}>RESUME</Link></p>
+        </>
+      )}
     </section>
   );
 }
@@ -148,13 +152,21 @@ export function Contact() {
     catch { setState('Couldn’t copy. Select the address instead.'); }
   };
   return (
-    <Frame kind="prose" left={<Profile />}>
+    <Frame kind="prose" left={<Profile brief />}>
       <h1 className="title" tabIndex={-1}>Contact</h1>
-      <p>Open to design internships and collaborations.</p>
-      <p className="email"><a href={`mailto:${site.email}`}>{site.email}</a></p>
-      <p><button type="button" className="button" onClick={copy}>Copy email</button> <span role="status">{state}</span></p>
-      <p><a className="here" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></p>
-      <p><a className="here" href={asset('Shreya_Deshpande_Resume.pdf')} download>Resume (PDF)</a></p>
+      <p className="lead">Open to design internships and collaborations.</p>
+      <dl className="rows contact">
+        <div>
+          <dt>Email</dt>
+          <dd>
+            <a className="email" href={`mailto:${site.email}`}>{site.email}</a>{' '}
+            <button type="button" className="button" onClick={copy} aria-label="Copy email">Copy</button>{' '}
+            <span role="status">{state}</span>
+          </dd>
+        </div>
+        <div><dt>LinkedIn</dt><dd><a className="here" href={site.linkedin} target="_blank" rel="noreferrer">in/-shreya-deshpande</a></dd></div>
+        <div><dt>Resume</dt><dd><a className="here" href={asset('Shreya_Deshpande_Resume.pdf')} download>Download PDF</a></dd></div>
+      </dl>
     </Frame>
   );
 }

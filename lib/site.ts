@@ -1,6 +1,6 @@
 export const site = {
   name: 'Shreya Deshpande',
-  email: 'shreya345d@gmail.com',
+  email: 'shreyad@vt.edu',
   linkedin: 'https://www.linkedin.com/in/-shreya-deshpande/',
   updated: '12.25.26',
 };

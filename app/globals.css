@@ -165,7 +165,7 @@ html.has-cursor dialog :is(button, label, input) { cursor: pointer !important; }
 .cursor-ring::before { content: ''; position: absolute; width: 34px; height: 34px; top: -17px; left: -17px; border: 1.5px solid var(--ink); border-radius: 50%; transition: width .2s, height .2s, top .2s, left .2s, border-radius .2s, background .2s; }
 .cursor-ring span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-weight: 700; color: #fff; opacity: 0; transition: opacity .15s; }
 html[data-cursor-state='link'] .cursor-ring::before { width: 52px; height: 52px; top: -26px; left: -26px; background: rgb(231 63 61 / .1); }
-html[data-cursor-state='label'] .cursor-ring::before { width: 118px; height: 34px; top: -17px; left: -59px; border-radius: 4px; background: var(--ink); }
+html[data-cursor-state='label'] .cursor-ring::before { width: var(--w, 118px); height: 34px; top: -17px; left: calc(var(--w, 118px) / -2); border-radius: 4px; background: var(--ink); }
 html[data-cursor-state='label'] .cursor-ring span { opacity: 1; }
 html[data-cursor-state='label'] .cursor-dot { opacity: 0; }
 
@@ -176,6 +176,22 @@ html.grid-on .grid-overlay { display: grid; }
 
 /* project image grows into the case study hero */
 ::view-transition-group(hero) { animation-duration: .5s; animation-timing-function: cubic-bezier(.7,0,.2,1); }
+
+/* page changes: a dashed route crosses the screen and the next page follows it */
+.route-line { display: none; position: fixed; top: 0; bottom: 0; right: 0; width: 2px; border-left: 2px dashed var(--red); z-index: 25; pointer-events: none; }
+.route-line i { position: absolute; top: 50%; left: -8px; width: 14px; height: 14px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 7px rgb(231 63 61 / .2); }
+html.routing .route-line { display: block; view-transition-name: route; }
+html.routing-back .route-line { right: auto; left: 0; }
+html.routing figure.hero { view-transition-name: none; }
+html.routing::view-transition-old(root), html.routing::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(route) { z-index: 5; }
+
+/* contact */
+.lead { font-size: var(--name); margin-bottom: 28px; }
+.rows.contact > div { align-items: center; padding: 16px 0; }
+.rows.contact > div:last-child { border-bottom: 1px solid var(--rule); }
+.rows.contact dt { font-weight: 700; color: var(--olive-text); }
+.rows.contact .email { margin-right: 10px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

@@ -1,6 +1,7 @@
 'use client';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { projects } from '@/lib/projects';
 import { nav, site } from '@/lib/site';
 import { Cursor } from './Cursor';
 import { ShellContext, type ShellState } from './Frame';
@@ -8,6 +9,23 @@ import { Intro } from './Intro';
 import { GoContext, reducedMotion, store } from './nav';
 
 const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+// Top-to-bottom order of the site, so the route knows whether you're moving forward or back.
+const order = ['/', '/work/', ...projects.map((p) => `/work/${p.slug}/`), '/playground/', '/about/', '/resume/', '/contact/'];
+
+/** A dashed route crosses the screen and the next page follows it. */
+function drawRoute(back: boolean) {
+  const root = document.documentElement;
+  const timing = { duration: 850, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'both' as const };
+  root.animate(
+    { clipPath: back ? ['inset(0 0 0 100%)', 'inset(0 0 0 0)'] : ['inset(0 100% 0 0)', 'inset(0 0 0 0)'] },
+    { ...timing, pseudoElement: '::view-transition-new(root)' },
+  );
+  root.animate(
+    { translate: back ? ['100vw 0', '0 0'] : ['-100vw 0', '0 0'] },
+    { ...timing, pseudoElement: '::view-transition-group(route)' },
+  );
+}
+
 const typing = (t: EventTarget | null) =>
   t instanceof HTMLElement && (t.isContentEditable || /^(TEXTAREA|SELECT)$/.test(t.tagName)
     || (t instanceof HTMLInputElement && !['checkbox', 'radio', 'button', 'submit'].includes(t.type)));
@@ -18,6 +36,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const arrived = useRef<(() => void) | null>(null);
   const last = useRef(path);
+  const running = useRef<object | null>(null);
   const [keysOn, setKeysOn] = useState(true);
   const [cursorOn, setCursorOn] = useState(true);
   const [pressed, setPressed] = useState('');
@@ -35,7 +54,7 @@ export function Shell({ children }: { children: ReactNode }) {
     setSay(h?.textContent ?? '');
   }, []);
 
-  const go = useCallback((href: string, from?: HTMLElement | null) => {
+  const go = useCallback((href: string, from?: HTMLElement | null, back?: boolean) => {
     setMenu(false);
     if (dialog.current?.open) dialog.current.close();
     if (norm(href) === path) {
@@ -43,15 +62,28 @@ export function Shell({ children }: { children: ReactNode }) {
       focusHeading();
       return;
     }
-    const doc = document as Document & { startViewTransition?: (cb: () => Promise<void>) => { finished: Promise<void> } };
+    type Transition = { ready: Promise<void>; finished: Promise<void> };
+    const doc = document as Document & { startViewTransition?: (cb: () => Promise<void>) => Transition };
     if (!doc.startViewTransition || reducedMotion()) return router.push(href);
+    const root = document.documentElement;
+    // A project picture keeps growing into the case study; every other change follows the route.
+    const route = !from;
+    const goingBack = back ?? order.indexOf(norm(href)) < order.indexOf(path);
+    root.classList.toggle('routing', route);
+    root.classList.toggle('routing-back', route && goingBack);
     if (from) from.style.viewTransitionName = 'hero';
     const vt = doc.startViewTransition(() => new Promise<void>((resolve) => {
       arrived.current = resolve;
       router.push(href);
       setTimeout(resolve, 1500);
     }));
-    vt.finished.finally(() => { if (from) from.style.viewTransitionName = ''; });
+    running.current = vt;
+    if (route) vt.ready.then(() => drawRoute(goingBack)).catch(() => {});
+    vt.finished.finally(() => {
+      if (from) from.style.viewTransitionName = '';
+      // A newer change may already be under way.
+      if (running.current === vt) root.classList.remove('routing', 'routing-back');
+    });
   }, [path, router, focusHeading]);
 
   // After a route change: finish the transition and move focus to the new page heading.
@@ -141,6 +173,7 @@ export function Shell({ children }: { children: ReactNode }) {
       </dialog>
 
       {path === '/' && <Intro />}
+      <div className="route-line" aria-hidden="true"><i /></div>
       <Cursor enabled={cursorOn} path={path} />
       <div className="grid-overlay" aria-hidden="true"><i /><i /><i /></div>
       <p className="sr" aria-live="polite">{say}</p>

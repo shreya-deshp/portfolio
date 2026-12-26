@@ -44,6 +44,12 @@ function Overview({ p }: { p: Project }) {
   );
 }
 
+// Project names short enough to fit in the cursor's label.
+const short: Record<string, string> = {
+  trace: 'Trace', 'national-gallery-of-art': 'National Gallery of Art', 'point-of-departure': 'Point of Departure',
+  'weather-gov': 'NOAA Redesign', 'pre-faint': 'Pre-Faint Interface',
+};
+
 export function CaseStudy({ project: p }: { project: Project }) {
   const go = useGo();
   const bar = useRef<HTMLDivElement>(null);
@@ -78,15 +84,16 @@ export function CaseStudy({ project: p }: { project: Project }) {
     el?.focus({ preventScroll: true });
   };
 
-  const step = (x: Project, label: string) => (
-    <Link className="step" href={`/work/${x.slug}/`} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go(`/work/${x.slug}/`); }}>
+  const step = (x: Project, label: string, back = false) => (
+    <Link className="step" href={`/work/${x.slug}/`} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go(`/work/${x.slug}/`, null, back); }}
+      data-cursor={`${back ? 'Back' : 'Next'}: ${short[x.slug] ?? x.name}`}>
       {label}<span className="sr">: {x.name}</span>
     </Link>
   );
 
   const right = (
     <>
-      <nav className="pager" aria-label="More projects">{step(next, 'Next →')}{step(prev, '← Back')}</nav>
+      <nav className="pager" aria-label="More projects">{step(next, 'Next →')}{step(prev, '← Back', true)}</nav>
       <nav className="toc" aria-label="Table of contents">
         <h2 className="label">Table of Contents:</h2>
         <ol>{p.sections.map((s) => <li key={s.id}><a href={`#${s.id}`} onClick={jump(s.id)} aria-current={here === s.id ? 'location' : undefined}>{s.title}</a></li>)}</ol>
@@ -107,7 +114,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
           {s.blocks.map((b, n) => <B key={n} b={b} />)}
         </section>
       ))}
-      <nav className="pager bottom" aria-label="Next project">{step(prev, '← Back')}{step(next, 'Next →')}</nav>
+      <nav className="pager bottom" aria-label="Next project">{step(prev, '← Back', true)}{step(next, 'Next →')}</nav>
     </Frame>
   );
 }
