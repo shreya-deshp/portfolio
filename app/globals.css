@@ -134,6 +134,9 @@ blockquote { border-left: 3px solid var(--red); padding-left: 13px; font-weight:
 .note { border: 1px solid var(--olive); padding: 10px 12px; }
 .rows > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--pad); border-top: 1px solid var(--rule); padding: 9px 0; }
 .rows dd { margin: 0; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; padding: 0; list-style: none; }
+.swatches li { margin: 0; }
+.swatches span { display: block; height: 56px; margin-bottom: 6px; border: 1px solid var(--ink); }
 .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; align-items: start; }
 .phones img { width: 100%; max-width: 260px; margin: 0 auto; }
 .pager { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px 0 34px; border-bottom: 1px solid var(--rule); margin-bottom: 20px; }

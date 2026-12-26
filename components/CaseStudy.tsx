@@ -13,6 +13,7 @@ function B({ b }: { b: Block }) {
   if ('dl' in b) return <dl className="rows">{b.dl.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>;
   if ('img' in b) return <figure className={b.phone ? 'phone' : ''}><Img name={b.img} alt={b.alt} />{b.caption && <figcaption>{b.caption}</figcaption>}</figure>;
   if ('row' in b) return <figure><div className="phones">{b.row.map((r) => <Img key={r.img} name={r.img} alt={r.alt} />)}</div>{b.caption && <figcaption>{b.caption}</figcaption>}</figure>;
+  if ('sw' in b) return <ul className="swatches">{b.sw.map(([hex, name, use]) => <li key={hex}><span style={{ background: hex }} aria-hidden="true" /><strong>{name}</strong> {hex}<br />{use}</li>)}</ul>;
   if ('quote' in b) return <blockquote>{b.quote}</blockquote>;
   if ('note' in b) return <p className="note">{b.note}</p>;
   return <p><a className="here" href={b.link}>{b.label}</a></p>;
