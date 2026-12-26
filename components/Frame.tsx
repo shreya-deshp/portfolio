@@ -59,11 +59,11 @@ type Item = { id: string; name: string; href: string };
 function Pages() {
   const { path, keysOn, pressed, menu, toggleHelp, home } = useContext(ShellContext);
   const go = useGo();
-  const expanded = !path.startsWith('/work/') || path === '/work/';
+  const expanded = !/^\/(work|playground)\/./.test(path); // hidden on a single project's page
   const lists: Record<string, Item[]> = {
     w: [...projects.map((p) => ({ id: `p-${p.slug}`, name: p.slug === 'weather-gov' ? 'NOAA Website Redesign' : p.slug === 'national-gallery-of-art' ? 'The National Gallery of Art' : p.name, href: `/work/${p.slug}/` })),
       { id: explanatory.id, name: explanatory.name, href: '/work/' }],
-    p: playground.map((x) => ({ id: x.id, name: x.name, href: '/playground/' })),
+    p: playground.map((x) => ({ id: `p-${x.slug}`, name: x.name, href: `/playground/${x.slug}/` })),
   };
 
   // On a page that shows the entry, scroll to it. Anywhere else, open the page that has it.

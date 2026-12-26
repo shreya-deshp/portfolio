@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { cards, projects, type Block, type Project } from '@/lib/projects';
+import { cards, hrefOf, isPlay, playground, projects, type Block, type Project } from '@/lib/projects';
 import { Frame } from './Frame';
 import { reducedMotion, useGo } from './nav';
 import { Img } from './ProjectCard';
@@ -52,9 +52,10 @@ export function CaseStudy({ project: p }: { project: Project }) {
   const go = useGo();
   const bar = useRef<HTMLDivElement>(null);
   const [here, setHere] = useState(p.sections[0].id);
-  const i = projects.findIndex((x) => x.slug === p.slug);
-  const prev = projects[(i - 1 + projects.length) % projects.length];
-  const next = projects[(i + 1) % projects.length];
+  const list = isPlay(p.slug) ? playground : projects;
+  const i = list.findIndex((x) => x.slug === p.slug);
+  const prev = list[(i - 1 + list.length) % list.length];
+  const next = list[(i + 1) % list.length];
 
   useEffect(() => {
     let frame = 0;
@@ -83,7 +84,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
   };
 
   const step = (x: Project, label: string, back = false) => (
-    <Link className="step" href={`/work/${x.slug}/`} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go(`/work/${x.slug}/`, null, back); }}
+    <Link className="step" href={hrefOf(x.slug)} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go(hrefOf(x.slug), null, back); }}
       data-cursor={`${back ? 'Back' : 'Next'}: ${cards[x.slug].title}`}>
       {label}<span className="sr">: {x.name}</span>
     </Link>

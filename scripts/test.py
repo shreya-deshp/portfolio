@@ -6,7 +6,7 @@ def ok(c,msg):
     global passes
     if c: passes+=1
     else: fails.append(msg); print('FAIL',msg,flush=True)
-PAGES=['/','/work/','/playground/','/about/','/resume/','/contact/']+[f'/work/{s}/' for s in ['trace','point-of-departure','national-gallery-of-art','weather-gov','pre-faint']]
+PAGES=['/','/work/','/playground/','/about/','/resume/','/contact/']+[f'/work/{s}/' for s in ['trace','point-of-departure','national-gallery-of-art','weather-gov','pre-faint']]+[f'/playground/{s}/' for s in ['arabic-type','book-spread','spectral']]
 path=lambda p: p.url.replace(B,'').split('#')[0]
 async def settle(p): await p.wait_for_timeout(900)
 
@@ -95,7 +95,15 @@ async def main():
     await p.keyboard.press('h'); await settle(p)
     ok('you are here' not in (await p.content()).lower(),'entrance words removed')
     await p.locator('#nav .sub a',has_text='Spectral Exploration').click(); await p.wait_for_timeout(1500)
-    ok(path(p)=='/playground/','page list opens the playground')
+    ok(path(p)=='/playground/spectral/','page list opens the project page')
+    ok(await p.title()=='Spectral Exploration · Shreya Deshpande','project tab title')
+    await p.keyboard.press('p'); await settle(p)
+    ok(await p.locator('main .card').count()==3 and await p.locator('main .card a[target=_blank]').count()==0,'playground cards stay on the site')
+    await p.locator('#p-book-spread figure').click(force=True); await settle(p)
+    ok(path(p)=='/playground/book-spread/','whole playground card opens its page')
+    await p.locator('.right .step').first.click(); await settle(p); ok(path(p)=='/playground/spectral/','next stays in playground')
+    await p.keyboard.press('h'); await settle(p)
+    ok(await p.title()=='Shreya Deshpande Portfolio','home tab title')
     await p.keyboard.press('w'); await settle(p)
     ok(await p.locator('main .card').count()==6,'UX design lists every project')
     await p.locator('#nav .sub a',has_text='Pre-Faint').click(); await p.wait_for_timeout(1500)

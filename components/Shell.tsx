@@ -1,7 +1,7 @@
 'use client';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { projects } from '@/lib/projects';
+import { playground, projects } from '@/lib/projects';
 import { nav, site } from '@/lib/site';
 import { Cursor } from './Cursor';
 import { ShellContext, type ShellState } from './Frame';
@@ -10,7 +10,7 @@ import { GoContext, reducedMotion, store } from './nav';
 
 const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 // Top-to-bottom order of the site, so the route knows whether you're moving forward or back.
-const order = ['/', '/work/', ...projects.map((p) => `/work/${p.slug}/`), '/playground/', '/about/', '/resume/', '/contact/'];
+const order = ['/', '/work/', ...projects.map((p) => `/work/${p.slug}/`), '/playground/', ...playground.map((p) => `/playground/${p.slug}/`), '/about/', '/resume/', '/contact/'];
 
 /** A dashed route crosses the screen and the next page follows it. */
 function drawRoute(back: boolean) {

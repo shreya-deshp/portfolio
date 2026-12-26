@@ -102,7 +102,7 @@ a.here { color: var(--blue); font-weight: 700; text-decoration-color: #bfbfba; }
 .card.linked:focus-within { box-shadow: 0 0 0 3px var(--accent); }
 .card.linked:hover, .card:focus-visible { transform: translateY(-3px); box-shadow: 0 6px 0 var(--accent); }
 .card-top { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 7px 12px; background: var(--accent); color: var(--on); font-weight: 700; text-transform: uppercase; }
-.card figure { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; margin: 0; padding: 12px; background: #f1f1e8; border-bottom: 1px solid var(--ink); }
+.card figure { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; overflow: hidden; margin: 0; padding: 12px; background: #f1f1e8; border-bottom: 1px solid var(--ink); }
 .card.wide figure { aspect-ratio: 16 / 9; }
 .card figure img { width: 100%; height: 100%; object-fit: contain; }
 .card h2 { margin: 12px 12px 6px; font-size: var(--name); }
@@ -111,7 +111,6 @@ a.here { color: var(--blue); font-weight: 700; text-decoration-color: #bfbfba; }
 .doors { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .doors a { text-decoration: none; }
 ul.plain { list-style: none; padding: 0; margin: 14px 0 0; }
-.card ul.plain { margin: auto 12px 14px; }
 
 /* project overview: one fact at a time, with room between them */
 .facts { margin: 24px 0 30px; }
@@ -124,6 +123,7 @@ ul.plain { list-style: none; padding: 0; margin: 14px 0 0; }
 /* case study and text pages */
 .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; z-index: 11; }
 figure.hero { margin: 0 0 24px; view-transition-name: hero; }
+figure.hero img { max-height: 82vh; object-fit: contain; }
 figure.hero img { width: 100%; }
 .case section { border-top: 1px solid var(--rule); padding: 24px 0 14px; }
 .case section:first-of-type { border-top: 0; padding-top: 6px; }

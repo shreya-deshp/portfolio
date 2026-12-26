@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from 'next';
 import { Shell } from '@/components/Shell';
 
 export const metadata: Metadata = {
-  title: { default: 'Shreya Deshpande · Graphic and UX design', template: '%s · Shreya Deshpande' },
+  title: { default: 'Shreya Deshpande Portfolio', template: '%s · Shreya Deshpande' },
   description: 'Portfolio of Shreya Deshpande, a graphic design, HCI and advertising student at Virginia Tech.',
 };
 export const viewport: Viewport = { themeColor: '#fffff8' };

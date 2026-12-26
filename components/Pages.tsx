@@ -71,15 +71,7 @@ export function Playground() {
     <Frame left={<Profile />}>
       <h1 className="title" tabIndex={-1}>PLAYGROUND</h1>
       <div className="cards">
-        {playground.map((x, i) => (
-          <article key={x.id} className="card" id={x.id} tabIndex={-1}>
-            <CardTop n={i + 1} tag={cards[x.id].tag} />
-            <figure><Img name={x.img} alt={x.alt} /></figure>
-            <h2>{cards[x.id].title}</h2>
-            <p>{cards[x.id].line}</p>
-            <ul className="plain">{x.links.map((l) => <li key={l.href}><a className="here" href={l.href} target="_blank" rel="noreferrer">{l.label}</a></li>)}</ul>
-          </article>
-        ))}
+        {playground.map((p, i) => <ProjectCard key={p.slug} p={p} n={i + 1} eager={i < 2} />)}
       </div>
     </Frame>
   );
