@@ -2,23 +2,22 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { asset } from '@/lib/asset';
-import { explanatory, playground, projects } from '@/lib/projects';
+import { cards, explanatory, playground, projects } from '@/lib/projects';
 import { site } from '@/lib/site';
 import { Frame } from './Frame';
 import { useGo } from './nav';
-import { Img, ProjectCard } from './ProjectCard';
+import { CardTop, Img, ProjectCard } from './ProjectCard';
 
-function Profile({ brief = false }: { brief?: boolean }) {
+function Profile({ links = true }: { links?: boolean }) {
   const go = useGo();
   const link = (href: string) => (e: React.MouseEvent) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go(href); };
   return (
     <section aria-label="Profile">
       <h2 className="label olive">PROFILE</h2>
       <p>Hi!</p>
-      <p>I’m Shreya Deshpande, a <strong>graphic design + HCI + advertising student</strong> at Virginia Tech who loves creating clear, thoughtful, user-centered design.</p>
-      {!brief && (
+      <p>I’m Shreya Deshpande, a <strong>graphic design + HCI + advertising student</strong> at Virginia Tech.</p>
+      {links && (
         <>
-          <p>I’m focused on how people actually think, feel, and interact with brands, and I love turning it into <strong>design that feels intuitive, human, and visually meaningful</strong>. Whether I’m building brand systems, crafting interfaces, or refining tiny details, I care most about making design that works for the people who use it.</p>
           <p className="gap"><Link className="red" href="/contact/" onClick={link('/contact/')}>CONTACT</Link></p>
           <p><Link className="red" href="/resume/" onClick={link('/resume/')}>RESUME</Link></p>
         </>
@@ -27,61 +26,58 @@ function Profile({ brief = false }: { brief?: boolean }) {
   );
 }
 
-function Work_({ top }: { top: 'h1' | 'h2' }) {
-  const H = top;
-  return (
-    <>
-      <H className="title" tabIndex={-1}>UX DESIGN</H>
-      {projects.map((p, i) => <ProjectCard key={p.slug} p={p} n={i + 1} eager={i === 0} />)}
-      <article className="entry" id={explanatory.id} tabIndex={-1}>
-        <figure><Img name={explanatory.img} alt={explanatory.alt} /></figure>
-        <div className="entry-text">
-          <h2>{projects.length + 1}. {explanatory.name}</h2>
-          <p>{explanatory.text}</p>
-        </div>
-      </article>
-    </>
-  );
-}
-
-function Play({ full = false }: { full?: boolean }) {
-  return (
-    <>
-      {playground.map((x, i) => (
-        <article key={x.id} className="entry" id={x.id} tabIndex={-1}>
-          <figure><Img name={x.img} alt={x.alt} /></figure>
-          <div className="entry-text">
-            <h2>{(full ? 0 : projects.length + 1) + i + 1}. {x.heading}</h2>
-            <div>
-              <p>{full ? x.text : x.home}</p>
-              {full && <ul className="plain">{x.links.map((l) => <li key={l.href}><a className="here" href={l.href} target="_blank" rel="noreferrer">{l.label}</a></li>)}</ul>}
-            </div>
-          </div>
-        </article>
-      ))}
-    </>
-  );
-}
-
+/** Home: three picked projects, then the two ways in. */
 export function Home() {
+  const go = useGo();
+  const door = (href: string) => (e: React.MouseEvent) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go(href); };
   return (
     <Frame left={<Profile />}>
-      <Work_ top="h1" />
-      <h2 className="title second">PLAYGROUND</h2>
-      <Play />
+      <h1 className="title" tabIndex={-1}>SELECTED WORK</h1>
+      <div className="cards">
+        {projects.slice(0, 3).map((p, i) => <ProjectCard key={p.slug} p={p} n={i + 1} eager={i === 0} wide={i === 0} jump={false} />)}
+      </div>
+      <p className="doors">
+        <Link className="button" href="/work/" onClick={door('/work/')}>All UX design →</Link>
+        <Link className="button" href="/playground/" onClick={door('/playground/')}>Playground →</Link>
+      </p>
     </Frame>
   );
 }
 
+/** UX Design: every project, one card each. */
 export function Work() {
-  return <Frame left={<Profile />}><Work_ top="h1" /></Frame>;
+  const xai = cards[explanatory.id];
+  return (
+    <Frame left={<Profile />}>
+      <h1 className="title" tabIndex={-1}>UX DESIGN</h1>
+      <div className="cards">
+        {projects.map((p, i) => <ProjectCard key={p.slug} p={p} n={i + 1} eager={i < 2} />)}
+        <article className="card" id={explanatory.id} tabIndex={-1}>
+          <CardTop n={projects.length + 1} tag={xai.tag} />
+          <figure><Img name={explanatory.img} alt={explanatory.alt} /></figure>
+          <h2>{xai.title}</h2>
+          <p>{xai.line}</p>
+        </article>
+      </div>
+    </Frame>
+  );
 }
 
 export function Playground() {
   return (
     <Frame left={<Profile />}>
       <h1 className="title" tabIndex={-1}>PLAYGROUND</h1>
-      <Play full />
+      <div className="cards">
+        {playground.map((x, i) => (
+          <article key={x.id} className="card" id={x.id} tabIndex={-1}>
+            <CardTop n={i + 1} tag={cards[x.id].tag} />
+            <figure><Img name={x.img} alt={x.alt} /></figure>
+            <h2>{cards[x.id].title}</h2>
+            <p>{cards[x.id].line}</p>
+            <ul className="plain">{x.links.map((l) => <li key={l.href}><a className="here" href={l.href} target="_blank" rel="noreferrer">{l.label}</a></li>)}</ul>
+          </article>
+        ))}
+      </div>
     </Frame>
   );
 }
@@ -152,7 +148,7 @@ export function Contact() {
     catch { setState('Couldn’t copy. Select the address instead.'); }
   };
   return (
-    <Frame kind="prose" left={<Profile brief />}>
+    <Frame kind="prose" left={<Profile links={false} />}>
       <h1 className="title" tabIndex={-1}>Contact</h1>
       <p className="lead">Open to design internships and collaborations.</p>
       <dl className="rows contact">

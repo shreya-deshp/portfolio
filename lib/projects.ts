@@ -443,3 +443,16 @@ export const explanatory = {
   img: 'xai',
   alt: 'Explanatory AI landing page: white headline on black, “Transform raw data into actionable insights”.',
 };
+
+/** What each picture card says. Keep the line to one short sentence. */
+export const cards: Record<string, { title: string; tag: string; line: string }> = {
+  trace: { title: 'Trace', tag: 'Mobile app', line: 'Indoor wayfinding with step-free routes.' },
+  'national-gallery-of-art': { title: 'National Gallery of Art', tag: 'Internship', line: 'AI training for museum staff.' },
+  'point-of-departure': { title: 'Point of Departure', tag: 'Brand + web', line: 'Ride updates for charter passengers.' },
+  'weather-gov': { title: 'NOAA Redesign', tag: 'Website', line: 'Clearer paths to weather alerts.' },
+  'pre-faint': { title: 'Pre-Faint Interface', tag: 'Team concept', line: 'Warns people before they faint.' },
+  'explanatory-ai': { title: 'Explanatory AI', tag: 'Internship', line: 'Landing page design and AI testing.' },
+  'arabic-type': { title: 'Arabic Type Spreads', tag: 'Print', line: 'Patterns built from an Arabic typeface.' },
+  'book-spread': { title: 'Book Spread Animation', tag: 'Motion', line: 'Made at a Carnegie Mellon summer program.' },
+  spectral: { title: 'Spectral Exploration', tag: 'Web + type', line: 'A website built around one typeface.' },
+};

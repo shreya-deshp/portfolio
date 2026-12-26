@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { projects, type Block, type Project } from '@/lib/projects';
+import { cards, projects, type Block, type Project } from '@/lib/projects';
 import { Frame } from './Frame';
 import { reducedMotion, useGo } from './nav';
 import { Img } from './ProjectCard';
@@ -44,12 +44,6 @@ function Overview({ p }: { p: Project }) {
   );
 }
 
-// Project names short enough to fit in the cursor's label.
-const short: Record<string, string> = {
-  trace: 'Trace', 'national-gallery-of-art': 'National Gallery of Art', 'point-of-departure': 'Point of Departure',
-  'weather-gov': 'NOAA Redesign', 'pre-faint': 'Pre-Faint Interface',
-};
-
 export function CaseStudy({ project: p }: { project: Project }) {
   const go = useGo();
   const bar = useRef<HTMLDivElement>(null);
@@ -86,7 +80,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
 
   const step = (x: Project, label: string, back = false) => (
     <Link className="step" href={`/work/${x.slug}/`} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go(`/work/${x.slug}/`, null, back); }}
-      data-cursor={`${back ? 'Back' : 'Next'}: ${short[x.slug] ?? x.name}`}>
+      data-cursor={`${back ? 'Back' : 'Next'}: ${cards[x.slug].title}`}>
       {label}<span className="sr">: {x.name}</span>
     </Link>
   );
