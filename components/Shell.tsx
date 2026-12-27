@@ -42,6 +42,19 @@ export function Shell({ children }: { children: ReactNode }) {
   const [pressed, setPressed] = useState('');
   const [menu, setMenu] = useState(false);
   const [say, setSay] = useState('');
+  const [canBack, setCanBack] = useState(false);
+  const step = useRef(0);
+
+  // Number each history entry, so Back knows whether the page before this one is part of the site.
+  useEffect(() => {
+    let n = window.history.state?.sd;
+    if (typeof n !== 'number') {
+      n = last.current === path ? 0 : step.current + 1;
+      window.history.replaceState({ ...window.history.state, sd: n }, '');
+    }
+    step.current = n;
+    setCanBack(n > 0);
+  }, [path]);
 
   useEffect(() => {
     setKeysOn(store.get('keys') !== 'off');
@@ -54,27 +67,20 @@ export function Shell({ children }: { children: ReactNode }) {
     setSay(h?.textContent ?? '');
   }, []);
 
-  const go = useCallback((href: string, from?: HTMLElement | null, back?: boolean) => {
-    setMenu(false);
-    if (dialog.current?.open) dialog.current.close();
-    if (norm(href) === path) {
-      window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
-      focusHeading();
-      return;
-    }
+  /** Change the page with the transition: the route line, or the picture growing when `from` is given. */
+  const travel = useCallback((change: () => void, goingBack: boolean, from?: HTMLElement | null) => {
     type Transition = { ready: Promise<void>; finished: Promise<void> };
     const doc = document as Document & { startViewTransition?: (cb: () => Promise<void>) => Transition };
-    if (!doc.startViewTransition || reducedMotion()) return router.push(href);
+    if (!doc.startViewTransition || reducedMotion()) return change();
     const root = document.documentElement;
     // A project picture keeps growing into the case study; every other change follows the route.
     const route = !from;
-    const goingBack = back ?? order.indexOf(norm(href)) < order.indexOf(path);
     root.classList.toggle('routing', route);
     root.classList.toggle('routing-back', route && goingBack);
     if (from) from.style.viewTransitionName = 'hero';
     const vt = doc.startViewTransition(() => new Promise<void>((resolve) => {
       arrived.current = resolve;
-      router.push(href);
+      change();
       setTimeout(resolve, 1500);
     }));
     running.current = vt;
@@ -84,7 +90,25 @@ export function Shell({ children }: { children: ReactNode }) {
       // A newer change may already be under way.
       if (running.current === vt) root.classList.remove('routing', 'routing-back');
     });
-  }, [path, router, focusHeading]);
+  }, []);
+
+  const go = useCallback((href: string, from?: HTMLElement | null, back?: boolean) => {
+    setMenu(false);
+    if (dialog.current?.open) dialog.current.close();
+    if (norm(href) === path) {
+      window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+      focusHeading();
+      return;
+    }
+    travel(() => router.push(href), back ?? order.indexOf(norm(href)) < order.indexOf(path), from);
+  }, [path, router, focusHeading, travel]);
+
+  // To the page you came from. Arriving straight from outside, go up one level instead.
+  const goBack = useCallback(() => {
+    if (step.current === 0) return go(path.startsWith('/work/') && path !== '/work/' ? '/work/' : path.startsWith('/playground/') && path !== '/playground/' ? '/playground/' : '/', null, true);
+    setMenu(false);
+    travel(() => window.history.back(), true);
+  }, [path, go, travel]);
 
   // After a route change: finish the transition and move focus to the new page heading.
   useEffect(() => {
@@ -146,7 +170,7 @@ export function Shell({ children }: { children: ReactNode }) {
     window.dispatchEvent(new Event('intro:replay'));
   };
 
-  const shell: ShellState = { path, keysOn, pressed, menu, toggleMenu: () => setMenu((m) => !m), toggleHelp, home };
+  const shell: ShellState = { path, keysOn, pressed, menu, toggleMenu: () => setMenu((m) => !m), toggleHelp, home, goBack, canBack: canBack || path !== '/' };
 
   return (
     <GoContext.Provider value={go}>

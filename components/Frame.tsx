@@ -14,6 +14,8 @@ export type ShellState = {
   toggleMenu: () => void;
   toggleHelp: () => void;
   home: (e: MouseEvent) => void;
+  goBack: () => void;
+  canBack: boolean;
 };
 export const ShellContext = createContext<ShellState>(null!);
 
@@ -39,7 +41,7 @@ export function Frame({ kind = '', left, right, children }: { kind?: string; lef
 }
 
 function Brand() {
-  const { home, menu, toggleMenu } = useContext(ShellContext);
+  const { home, menu, toggleMenu, goBack, canBack } = useContext(ShellContext);
   const name = site.name.toUpperCase();
   return (
     <header className="masthead">
@@ -48,6 +50,11 @@ function Brand() {
         <Mark />
         <span aria-hidden="true">{[...name].map((c, i) => <span key={i} data-l>{c}</span>)}</span>
       </a>
+      {canBack && (
+        <button type="button" className="back-btn" aria-label="Go back" onClick={goBack}>
+          <span aria-hidden="true">←</span><span className="back-word" aria-hidden="true"> Back</span>
+        </button>
+      )}
       <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="nav" onClick={toggleMenu}>{menu ? 'Close' : 'Menu'}</button>
     </header>
   );

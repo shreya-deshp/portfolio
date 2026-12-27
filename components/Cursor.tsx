@@ -26,8 +26,9 @@ export function Cursor({ enabled, path }: { enabled: boolean; path: string }) {
     const look = (t: Element | null) => {
       const tagged = t?.closest<HTMLElement>('[data-cursor]');
       const text = t?.closest('input, textarea, select, dialog, [contenteditable="true"]');
+      const locked = t?.closest('[data-lock]');
       // The state lives in data-cursor-state: data-cursor is reserved for elements that carry a label.
-      root.dataset.cursorState = text ? 'off' : tagged ? 'label' : t?.closest('a, button, summary') ? 'link' : '';
+      root.dataset.cursorState = text ? 'off' : locked ? 'lock' : tagged ? 'label' : t?.closest('a, button, summary') ? 'link' : '';
       if (!label.current) return;
       label.current.textContent = tagged?.dataset.cursor ?? '';
       if (tagged) ring.current?.style.setProperty('--w', `${Math.max(118, label.current.offsetWidth + 28)}px`);
@@ -54,7 +55,14 @@ export function Cursor({ enabled, path }: { enabled: boolean; path: string }) {
 
   return (
     <div aria-hidden="true" className="cursor">
-      <div ref={ring} className="cursor-ring"><span ref={label} /></div>
+      <div ref={ring} className="cursor-ring">
+        <span ref={label} />
+        <svg className="cursor-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="4" y="10.5" width="16" height="11" rx="2" />
+          <path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5" />
+          <path d="M12 15v2.5" />
+        </svg>
+      </div>
       <div ref={dot} className="cursor-dot" />
     </div>
   );

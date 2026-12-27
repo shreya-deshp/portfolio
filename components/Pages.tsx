@@ -55,11 +55,12 @@ export function Work() {
       <h1 className="title" tabIndex={-1}>UX DESIGN</h1>
       <div className="cards">
         {projects.map((p, i) => <ProjectCard key={p.slug} p={p} n={i + 1} eager={i < 2} />)}
-        <article className="card" id={explanatory.id} tabIndex={-1}>
+        <article className="card locked" id={explanatory.id} tabIndex={-1} data-lock>
           <CardTop n={projects.length + 1} tag={xai.tag} />
           <figure><Img name={explanatory.img} alt={explanatory.alt} /></figure>
           <h2>{xai.title}</h2>
           <p>{xai.line}</p>
+          <span className="sr">No case study: I’m not allowed to publish this work.</span>
         </article>
       </div>
     </Frame>

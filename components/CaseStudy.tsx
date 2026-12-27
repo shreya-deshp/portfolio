@@ -92,7 +92,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
 
   const step = (x: Project, label: string, back = false) => (
     <Link className="step" href={hrefOf(x.slug)} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go(hrefOf(x.slug), null, back); }}
-      data-cursor={`${back ? 'Back' : 'Next'}: ${cards[x.slug].title}`}>
+      data-cursor={`${back ? 'Previous' : 'Next'}: ${cards[x.slug].title}`}>
       {label}<span className="sr">: {x.name}</span>
     </Link>
   );
@@ -112,7 +112,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
     </>
   );
 
-  const right = <nav className="pager" aria-label="More projects">{step(next, 'Next →')}{step(prev, '← Back', true)}</nav>;
+  const right = <nav className="pager" aria-label="More projects">{step(next, 'Next →')}{step(prev, '← Previous', true)}</nav>;
 
   return (
     <Frame kind="case" left={left} right={right}>
@@ -136,7 +136,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
           {s.blocks.map((b, n) => <B key={n} b={b} />)}
         </section>
       ))}
-      <nav className="pager bottom" aria-label="Next project">{step(prev, '← Back', true)}{step(next, 'Next →')}</nav>
+      <nav className="pager bottom" aria-label="Next project">{step(prev, '← Previous', true)}{step(next, 'Next →')}</nav>
     </Frame>
   );
 }
