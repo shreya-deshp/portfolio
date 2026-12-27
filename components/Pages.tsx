@@ -91,9 +91,10 @@ export function About() {
   return (
     <Frame kind="prose" left={left}>
       <h1 className="title" tabIndex={-1}>About</h1>
-      <p>I’m focused on how people actually think, feel and interact with brands, and I love turning it into design that feels intuitive, human and visually meaningful.</p>
-      <p>Whether I’m building brand systems, crafting interfaces or refining tiny details, I care most about making design that works for the people who use it.</p>
-      <p>This year I interned in Technology &amp; Digital Services at the National Gallery of Art. Before that I designed interactive exhibit components at Virginia Tech’s Institute for Creativity, Arts, and Technology, and interned in UX design at Explanatory AI. I also work as a gallery assistant at Perspective Gallery, where I lead a weekly painting workshop.</p>
+      <p className="lede">Hi, I’m Shreya! I like making things, on screens and off.</p>
+      <p>I study graphic design at Virginia Tech, and I’m a little nosy about people. Why did you tap that? Why do you love that brand? I want to know, then design around it.</p>
+      <p>This past summer I was at the National Gallery of Art, figuring out how AI could help the people who work there. Before that I made interactive pieces for a museum exhibit about soil (yes, soil) and did UX at Explanatory AI.</p>
+      <p>Right now I’m a gallery assistant at Perspective Gallery, where I run a painting workshop every week.</p>
       <OffClock />
       <h2 className="sub-head">What I’ve learned to do</h2>
       <dl className="rows">

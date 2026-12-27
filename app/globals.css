@@ -225,6 +225,8 @@ html.intro .masthead { view-transition-name: none; }
 html.intro-leaving .intro-bg, html.intro-leaving .intro-fade { opacity: 0; }
 html.intro-leaving .intro-screen { pointer-events: none; overflow: visible; }
 
+.lede { font-size: var(--sub); font-weight: 700; line-height: 1.45; margin-bottom: 20px; }
+.lede ~ p { line-height: 1.6; }
 /* About: off the clock */
 .off { margin: 34px 0 40px; }
 .off > p { line-height: 1.6; }
