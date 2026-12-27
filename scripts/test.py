@@ -6,7 +6,7 @@ def ok(c,msg):
     global passes
     if c: passes+=1
     else: fails.append(msg); print('FAIL',msg,flush=True)
-PAGES=['/','/work/','/playground/','/about/','/resume/','/contact/']+[f'/work/{s}/' for s in ['trace','point-of-departure','national-gallery-of-art','weather-gov','pre-faint']]+[f'/playground/{s}/' for s in ['arabic-type','book-spread','spectral']]
+PAGES=['/','/work/','/playground/','/about/','/resume/','/contact/']+[f'/work/{s}/' for s in ['trace','point-of-departure','national-gallery-of-art','weather-gov','pre-faint']]+[f'/playground/{s}/' for s in ['tolerance-poster','arabic-type','book-spread','spectral']]
 path=lambda p: p.url.replace(B,'').split('#')[0]
 async def settle(p): await p.wait_for_timeout(900)
 
@@ -98,7 +98,7 @@ async def main():
     ok(path(p)=='/playground/spectral/','page list opens the project page')
     ok(await p.title()=='Spectral Exploration · Shreya Deshpande','project tab title')
     await p.keyboard.press('p'); await settle(p)
-    ok(await p.locator('main .card').count()==3 and await p.locator('main .card a[target=_blank]').count()==0,'playground cards stay on the site')
+    ok(await p.locator('main .card').count()==4 and await p.locator('main .card a[target=_blank]').count()==0,'playground cards stay on the site')
     await p.locator('#p-book-spread figure').click(force=True); await settle(p)
     ok(path(p)=='/playground/book-spread/','whole playground card opens its page')
     await p.locator('.right .step').first.click(); await settle(p); ok(path(p)=='/playground/spectral/','next stays in playground')
