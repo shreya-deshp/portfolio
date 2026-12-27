@@ -231,8 +231,8 @@ html.intro-leaving .intro-screen { pointer-events: none; overflow: visible; }
 .off { margin: 34px 0 20px; }
 .off > p { line-height: 1.6; }
 .arcade { --accent: var(--red); --on: #fff; margin: 18px 0; border: 1px solid var(--ink); border-bottom-width: 3px; border-radius: 6px; overflow: hidden; background: var(--paper); }
-.arcade.bike { --accent: var(--olive); --on: var(--ink); }
-.arcade.row { --accent: var(--blue); }
+.arcade[data-game='bike'] { --accent: var(--olive); --on: var(--ink); }
+.arcade[data-game='row'] { --accent: var(--blue); }
 .arcade-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px 6px 12px; background: var(--accent); color: var(--on); border-bottom: 1px solid var(--ink); }
 .arcade-top h3 { margin: 0 auto 0 0; font-size: var(--body); text-transform: uppercase; }
 .switch { display: flex; gap: 4px; }
@@ -265,14 +265,17 @@ html.has-cursor canvas.paint { cursor: crosshair !important; }
 .panel-card h3 { margin: 0 0 10px; font-size: var(--title); color: var(--red-text); }
 .panel-card p { margin: 0 0 14px; line-height: 1.5; }
 .play { min-height: 40px; padding: 6px 20px; border: 1px solid var(--ink); border-bottom-width: 3px; border-radius: 4px; background: var(--ink); color: var(--paper); font-weight: 700; }
-.pour { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 36px 12px 12px; }
+.pour { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 50px 12px 12px; }
 .pour .score { text-align: center; }
 .pour.perfect .score { font-size: var(--title); color: var(--red-text); }
 .mug { flex: 1 1 0; min-height: 0; width: 100%; overflow: visible; }
 .pour.perfect .mug { animation: cheer .7s cubic-bezier(.3,1.6,.5,1) 2; }
 @keyframes cheer { 30% { transform: translateY(-14px) rotate(-6deg); } 60% { transform: translateY(0) rotate(5deg); } }
 .hold { touch-action: none; }
-.latte { animation: appear .8s ease-out both; }
+.pour-row { display: flex; align-items: center; gap: 10px; }
+.river > canvas { touch-action: none; }
+.river .score { display: inline-block; right: auto; padding: 4px 8px; background: var(--paper); border-radius: 3px; }
+.latte, .garnish { animation: appear .8s ease-out both; }
 @keyframes appear { from { opacity: 0; } }
 .steam path { animation: steam 1.8s ease-in-out infinite; }
 .steam path:nth-child(2) { animation-delay: .3s; }

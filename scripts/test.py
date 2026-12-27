@@ -127,7 +127,13 @@ async def main():
     await c2.close()
     # About: the play window and the coffee shop popup
     c2,q=await new(); await q.add_init_script("sessionStorage.setItem('introSeen','1')"); await q.goto(B+'/about/'); await settle(q)
+    fits="(()=>{const a=document.querySelector('.arcade').getBoundingClientRect();return [...document.querySelectorAll('.kit button')].every(b=>b.getBoundingClientRect().bottom<=a.bottom)})()"
+    ok(await q.evaluate(fits),'paint colors and brushes are not cut off')
+    await q.get_by_role('button',name='Row',exact=True).click(); await q.locator('.board:visible button.play').click()
+    await q.wait_for_selector('.board:visible .panel-card h3:text("Splash! You hit something.")',timeout=30000); ok(True,'sitting still in the boat ends the run')
     await q.get_by_role('button',name='Coffee',exact=True).click()
+    ok(await q.locator('.mug').get_attribute('data-drink')=='cortado','first drink')
+    await q.get_by_role('button',name='Skip drink').click(); ok(await q.locator('.mug').get_attribute('data-drink')=='lavender','each drink has its own cup')
     hold=q.get_by_role('button',name='Hold to pour'); await hold.scroll_into_view_if_needed(); await hold.hover()
     await q.mouse.down(); await q.wait_for_timeout(400); await q.mouse.up(); await q.wait_for_timeout(200)
     ok(await q.locator('.pour .score').inner_text()=='Not quite full!','letting go early fails and the result stays')

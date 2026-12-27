@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CoffeeMail } from './off/CoffeeMail';
 import { Paint } from './off/Paint';
 import { Pour } from './off/Pour';
+import { River } from './off/River';
 import { Runner } from './off/Runner';
 
 const games = [
@@ -45,7 +46,7 @@ export function OffClock() {
     <section className="off" aria-labelledby="off-title">
       <h2 className="sub-head" id="off-title">Off the clock</h2>
       <p>I love arts and crafts. In my downtime I paint, bike, row and try different coffee shops. Go on, try them:</p>
-      <div ref={box} className={`arcade ${game} ${big ? 'big' : ''}`}>
+      <div ref={box} data-game={game} className={`arcade ${big ? 'big' : ''}`}>
         <div className="arcade-top">
           <h3>{games.find((g) => g.id === game)!.title}</h3>
           <div className="switch" role="group" aria-label="Choose an activity">
@@ -59,8 +60,8 @@ export function OffClock() {
         </div>
         <div className="stage">
           <div className="board art" hidden={game !== 'paint'}><Paint /></div>
-          <div className="board" hidden={game !== 'bike'}><Runner kind="bike" active={game === 'bike'} /></div>
-          <div className="board" hidden={game !== 'row'}><Runner kind="row" active={game === 'row'} /></div>
+          <div className="board" hidden={game !== 'bike'}><Runner active={game === 'bike'} /></div>
+          <div className="board" hidden={game !== 'row'}><River active={game === 'row'} /></div>
           <div className="board" hidden={game !== 'coffee'}><Pour active={game === 'coffee'} /></div>
         </div>
       </div>
