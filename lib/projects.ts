@@ -432,6 +432,7 @@ export const projects: Project[] = [
     blurb: 'Clearer paths through a government weather site.',
     name: "NOAA (National Oceanic and Atmospheric Administration)",
     heading: "WEATHER.GOV",
+    headline: "Weather.gov: Website Redesign Case Study",
     home: 'Untangling a government weather site: information architecture, a consistent component system, and clearer paths to alerts.',
     category: 'Web redesign · IA',
     role: 'Information architecture, design system, landing and news pages',
