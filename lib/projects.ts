@@ -669,8 +669,8 @@ export const playground: Project[] = [
     category: 'Poster',
     role: 'Design',
     when: 'Spring 2026',
-    cover: 'tolerance-gallery',
-    coverAlt: 'Shreya next to her yellow poster at a gallery: two faces drawn in contour lines over black stripes, reading “Tolerance is not acceptance.”',
+    cover: 'tolerance-poster',
+    coverAlt: 'A yellow poster of two overlapping faces drawn in contour lines over black drips, lettered “Tolerance is not acceptance.”',
     meta: [
       ['Type', 'Class project, Advanced Typography'],
       ['When', 'Spring 2026'],
