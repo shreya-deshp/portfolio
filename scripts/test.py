@@ -113,19 +113,17 @@ async def main():
     await p.evaluate("scrollTo(0,0)")
     # back button and the locked card
     c2,q=await new(); await q.add_init_script("sessionStorage.setItem('introSeen','1')")
+    for here,parent in (('/work/trace/','/work/'),('/playground/spectral/','/playground/')):
+        await q.goto(B+here); await settle(q)
+        await q.click('.back-btn'); await settle(q); ok(path(q)==parent,'back goes to the main list from '+here)
     await q.goto(B+'/work/trace/'); await settle(q)
-    await q.click('.back-btn'); await settle(q); ok(path(q)=='/work/','back from a direct visit goes up a level')
-    await q.locator('#p-pre-faint h2 a').click(); await settle(q); await q.click('.back-btn'); await settle(q); ok(path(q)=='/work/','back returns to the previous page')
-    await q.keyboard.press('a'); await settle(q); await q.keyboard.press('c'); await settle(q)
-    await q.click('.back-btn'); await settle(q); ok(path(q)=='/about/','back steps through history')
-    await q.click('.back-btn'); await settle(q); ok(path(q)=='/work/','back again')
-    await q.reload(); await settle(q); ok(await q.locator('.back-btn').count()==1,'back survives reload')
+    await q.locator('.pager a',has_text='Next').first.click(); await settle(q)
+    await q.click('.back-btn'); await settle(q); ok(path(q)=='/work/','back after Next still goes to the main list')
+    for main in ('/','/work/','/playground/','/about/','/resume/','/contact/'):
+        await q.goto(B+main); await settle(q); ok(await q.locator('.back-btn').count()==0,'no back button on '+main)
+    await q.goto(B+'/work/'); await settle(q)
     await q.locator('#explanatory-ai').scroll_into_view_if_needed(); await q.locator('#explanatory-ai figure').hover(); await q.wait_for_timeout(500)
     ok(await q.evaluate("document.documentElement.dataset.cursorState")=='lock','lock cursor over unpublished work')
-    await q.screenshot(path='/tmp/s_lock.png')
-    await c2.close()
-    c2,q=await new(); await q.add_init_script("sessionStorage.setItem('introSeen','1')"); await q.goto(B+'/'); await settle(q)
-    ok(await q.locator('.back-btn').count()==0,'no back button on a fresh home page')
     await c2.close()
     # replay
     await p.keyboard.press('h'); await settle(p); await p.click('.brand'); await p.wait_for_timeout(300)
