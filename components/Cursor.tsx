@@ -25,7 +25,7 @@ export function Cursor({ enabled, path }: { enabled: boolean; path: string }) {
     };
     const look = (t: Element | null) => {
       const tagged = t?.closest<HTMLElement>('[data-cursor]');
-      const text = t?.closest('input, textarea, select, dialog, [contenteditable="true"]');
+      const text = t?.closest('input, textarea, select, dialog, canvas, [contenteditable="true"]');
       const locked = t?.closest('[data-lock]');
       // The state lives in data-cursor-state: data-cursor is reserved for elements that carry a label.
       root.dataset.cursorState = text ? 'off' : locked ? 'lock' : tagged ? 'label' : t?.closest('a, button, summary') ? 'link' : '';

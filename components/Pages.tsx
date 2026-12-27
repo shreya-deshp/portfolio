@@ -6,6 +6,7 @@ import { cards, explanatory, playground, projects } from '@/lib/projects';
 import { site } from '@/lib/site';
 import { Frame } from './Frame';
 import { useGo } from './nav';
+import { OffClock } from './OffClock';
 import { CardTop, Img, ProjectCard } from './ProjectCard';
 
 function Profile({ links = true, more = false }: { links?: boolean; more?: boolean }) {
@@ -93,6 +94,7 @@ export function About() {
       <p>I’m focused on how people actually think, feel and interact with brands, and I love turning it into design that feels intuitive, human and visually meaningful.</p>
       <p>Whether I’m building brand systems, crafting interfaces or refining tiny details, I care most about making design that works for the people who use it.</p>
       <p>This year I interned in Technology &amp; Digital Services at the National Gallery of Art. Before that I designed interactive exhibit components at Virginia Tech’s Institute for Creativity, Arts, and Technology, and interned in UX design at Explanatory AI. I also work as a gallery assistant at Perspective Gallery, where I lead a weekly painting workshop.</p>
+      <OffClock />
       <h2 className="sub-head">What I’ve learned to do</h2>
       <dl className="rows">
         <div><dt>Let research argue</dt><dd>Let the research argue with the concept, even when it was my own idea. (Trace)</dd></div>
