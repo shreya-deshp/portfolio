@@ -94,7 +94,7 @@ export function About() {
       <p className="lede">Hi, I’m Shreya! I like making things, on screens and off.</p>
       <p>I study graphic design at Virginia Tech, and I’m a little nosy about people. Why did you tap that? Why do you love that brand? I want to know, then design around it.</p>
       <p>This past summer I was at the National Gallery of Art, figuring out how AI could help the people who work there. Before that I made interactive pieces for a museum exhibit about soil (yes, soil) and did UX at Explanatory AI.</p>
-      <p>Right now I’m a gallery assistant at Perspective Gallery, where I run a painting workshop every week.</p>
+      <p>These days I’m also at Perspective Gallery, where once a week I get to hand people paintbrushes.</p>
       <OffClock />
       <h2 className="sub-head">What I’ve learned to do</h2>
       <dl className="rows">
