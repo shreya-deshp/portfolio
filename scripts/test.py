@@ -39,14 +39,14 @@ async def main():
         ok(len(cur)==1,f'{k}: one active nav item {cur}')
     # help panel
     await p.keyboard.press('Shift+?'); await p.wait_for_timeout(200)
-    ok(await p.evaluate("document.querySelector('dialog').open"),'? opens help')
+    ok(await p.evaluate("document.querySelector('dialog.help:not(.mail)').open"),'? opens help')
     await p.screenshot(path='/tmp/s_help.png')
     await p.keyboard.press('Shift+?'); await p.wait_for_timeout(200)
-    ok(not await p.evaluate("document.querySelector('dialog').open"),'? closes help')
+    ok(not await p.evaluate("document.querySelector('dialog.help:not(.mail)').open"),'? closes help')
     await p.keyboard.press('Shift+?'); await p.keyboard.press('Escape'); await p.wait_for_timeout(200)
-    ok(not await p.evaluate("document.querySelector('dialog').open"),'Esc closes help')
+    ok(not await p.evaluate("document.querySelector('dialog.help:not(.mail)').open"),'Esc closes help')
     await p.keyboard.press('Shift+?'); await press('a','/about/')
-    ok(not await p.evaluate("document.querySelector('dialog').open"),'shortcut from help closes it')
+    ok(not await p.evaluate("document.querySelector('dialog.help:not(.mail)').open"),'shortcut from help closes it')
     # modifiers
     for k in ['Control+w','Control+h','Alt+r','Meta+c','Control+p']:
         await p.keyboard.press(k); await p.wait_for_timeout(250)
@@ -57,13 +57,13 @@ async def main():
         await p.focus('#t'); 
         for k in 'whcrpg': await p.keyboard.press(k)
         await p.keyboard.press('Shift+?'); await p.wait_for_timeout(300)
-        ok(path(p)=='/about/' and not await p.evaluate("document.querySelector('dialog').open"),f'typing ignored in {html[:12]}')
+        ok(path(p)=='/about/' and not await p.evaluate("document.querySelector('dialog.help:not(.mail)').open"),f'typing ignored in {html[:12]}')
     await p.evaluate("document.getElementById('t').remove()")
     # disable
     await p.click('.help-btn'); await p.get_by_label('Single-key shortcuts').uncheck(); await p.keyboard.press('Escape')
     await p.keyboard.press('w'); await p.wait_for_timeout(400); ok(path(p)=='/about/','shortcuts off')
     await p.reload(); await settle(p); await p.keyboard.press('w'); await p.wait_for_timeout(400); ok(path(p)=='/about/','off persists')
-    await p.click('.help-btn'); await p.get_by_label('Single-key shortcuts').check(); await p.click('dialog .close')
+    await p.click('.help-btn'); await p.get_by_label('Single-key shortcuts').check(); await p.click('dialog[open] .close')
     await press('w','/work/')
     # history + cards + case study
     await p.go_back(); await settle(p); ok(path(p)=='/about/','back button')
@@ -124,6 +124,21 @@ async def main():
     await q.goto(B+'/work/'); await settle(q)
     await q.locator('#explanatory-ai').scroll_into_view_if_needed(); await q.locator('#explanatory-ai figure').hover(); await q.wait_for_timeout(500)
     ok(await q.evaluate("document.documentElement.dataset.cursorState")=='lock','lock cursor over unpublished work')
+    await c2.close()
+    # About: the play window and the coffee shop popup
+    c2,q=await new(); await q.add_init_script("sessionStorage.setItem('introSeen','1')"); await q.goto(B+'/about/'); await settle(q)
+    await q.get_by_role('button',name='Coffee',exact=True).click()
+    hold=q.get_by_role('button',name='Hold to pour'); await hold.scroll_into_view_if_needed(); await hold.hover()
+    await q.mouse.down(); await q.wait_for_timeout(400); await q.mouse.up(); await q.wait_for_timeout(200)
+    ok(await q.locator('.pour .score').inner_text()=='Not quite full!','letting go early fails and the result stays')
+    await q.get_by_role('button',name='Retry').click(); ok(await hold.count()==1,'coffee retry')
+    await q.get_by_role('button',name='Bike',exact=True).click(); await q.locator('.board:visible button.play').click()
+    await q.wait_for_selector('.board:visible .panel-card h3:text("Oof, you crashed!")',timeout=20000); ok(True,'bike crash shows retry')
+    await q.locator('.board:visible button.play').click(); ok(await q.locator('.board:visible .panel-card').count()==0,'bike retry')
+    await q.get_by_role('button',name='Full screen').click(); await q.wait_for_timeout(500); ok(await q.locator('.arcade.big').count()==1,'full screen on')
+    await q.get_by_role('button',name='Exit full screen').click(); await q.wait_for_timeout(500); ok(await q.locator('.arcade.big').count()==0,'full screen off')
+    await q.get_by_role('button',name='Know a good coffee shop?').click(); await q.keyboard.press('w'); await q.wait_for_timeout(400)
+    ok(path(q)=='/about/' and await q.locator('dialog.mail[open]').count()==1,'coffee popup opens and keeps the keys')
     await c2.close()
     # replay
     await p.keyboard.press('h'); await settle(p); await p.click('.brand'); await p.wait_for_timeout(300)

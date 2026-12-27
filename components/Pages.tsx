@@ -95,13 +95,6 @@ export function About() {
       <p>I study graphic design at Virginia Tech, and I’m a little nosy about people. Why did you tap that? Why do you love that brand? I want to know, then design around it.</p>
       <p>This past summer I was at the National Gallery of Art, figuring out how AI could help the people who work there. Before that I made interactive pieces for a museum exhibit about soil (yes, soil) and did UX at Explanatory AI.</p>
       <OffClock />
-      <h2 className="sub-head">What I’ve learned to do</h2>
-      <dl className="rows">
-        <div><dt>Let research argue</dt><dd>Let the research argue with the concept, even when it was my own idea. (Trace)</dd></div>
-        <div><dt>Design for trust</dt><dd>Design for trust as much as usability. (National Gallery of Art)</dd></div>
-        <div><dt>Start accessible</dt><dd>Accessibility has to be foundational, not added later. (Weather.gov)</dd></div>
-        <div><dt>Watch people use it</dt><dd>What feels intuitive to you may not feel intuitive to others. (Spectral)</dd></div>
-      </dl>
     </Frame>
   );
 }

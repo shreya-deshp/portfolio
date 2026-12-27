@@ -228,13 +228,22 @@ html.intro-leaving .intro-screen { pointer-events: none; overflow: visible; }
 .lede { font-size: var(--sub); font-weight: 700; line-height: 1.45; margin-bottom: 20px; }
 .lede ~ p { line-height: 1.6; }
 /* About: off the clock */
-.off { margin: 34px 0 40px; }
+.off { margin: 34px 0 20px; }
 .off > p { line-height: 1.6; }
-.toys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 14px; margin: 18px 0; }
-.toys .wide { grid-column: 1 / -1; }
-.toy h3.card-top { margin: 0; font-size: var(--body); }
-.toy > p:not(.card-top) { margin: 10px 12px 12px; min-height: 2.4em; }
-.easel { position: relative; background: #f1f1e8; }
+.arcade { --accent: var(--red); --on: #fff; margin: 18px 0; border: 1px solid var(--ink); border-bottom-width: 3px; border-radius: 6px; overflow: hidden; background: var(--paper); }
+.arcade.bike { --accent: var(--olive); --on: var(--ink); }
+.arcade.row { --accent: var(--blue); }
+.arcade-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px 6px 12px; background: var(--accent); color: var(--on); border-bottom: 1px solid var(--ink); }
+.arcade-top h3 { margin: 0 auto 0 0; font-size: var(--body); text-transform: uppercase; }
+.switch { display: flex; gap: 4px; }
+.switch button, .expand { min-height: 30px; padding: 3px 10px; border: 1px solid currentColor; border-radius: 3px; color: inherit; font-weight: 700; }
+.switch button[aria-pressed='true'] { background: var(--paper); border-color: var(--ink); color: var(--ink); }
+.expand { display: inline-grid; place-items: center; min-width: 32px; padding: 0; margin-left: 4px; }
+.expand svg { width: 14px; height: 14px; }
+.stage { position: relative; }
+.board[hidden] { display: none; }
+.easel { background: #f1f1e8; }
+.sheet { position: relative; }
 .paint { display: block; width: 100%; aspect-ratio: 900 / 440; touch-action: none; cursor: crosshair; }
 html.has-cursor canvas.paint { cursor: crosshair !important; }
 .hint { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: var(--sub); pointer-events: none; }
@@ -243,27 +252,56 @@ html.has-cursor canvas.paint { cursor: crosshair !important; }
 .ink[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--ink); }
 .chip { min-height: 28px; padding: 3px 10px; border: 1px solid var(--ink); border-bottom-width: 2px; border-radius: 3px; }
 .chip[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
-.chip:active { transform: translateY(1px); }
+.chip:active, .play:active { transform: translateY(1px); }
 .gap-x { width: 6px; }
-.scene { position: relative; display: block; width: 100%; height: 132px; overflow: hidden; background: #f1f1e8; border-bottom: 1px solid var(--ink); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.scene:focus-visible { outline-offset: -4px; }
-.mover { position: absolute; bottom: 24px; width: 40%; transition: left .6s cubic-bezier(.3,.7,.3,1); }
-.mover.reset { transition: none; }
-.mover svg { display: block; width: 100%; overflow: visible; }
-.spokes { transform-box: fill-box; transform-origin: center; transition: transform .6s ease-out; }
-.road { position: absolute; left: 0; right: 0; bottom: 24px; border-top: 2px dashed var(--ink); }
-.water .mover { bottom: 16px; }
-.waves { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: var(--blue); opacity: .28; -webkit-mask: radial-gradient(12px at 50% 0, #0000 98%, #000) 0 0 / 24px 100%; mask: radial-gradient(12px at 50% 0, #0000 98%, #000) 0 0 / 24px 100%; }
-.oar { transform-origin: 56px 38px; }
-.oar.pull { animation: pull .6s ease-in-out; }
-@keyframes pull { 35% { transform: rotate(-28deg); } 70% { transform: rotate(24deg); } }
-.cup { display: block; height: 100%; margin: 0 auto; padding: 14px 0; box-sizing: border-box; }
-.coffee { transition: transform .45s ease-out; }
+.game { position: relative; height: clamp(280px, 100vh - 90px, 388px); overflow: hidden; background: #f1f1e8; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.game:focus { outline: none; }
+.game > canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+.game p { margin: 0; }
+.score { position: absolute; top: 12px; left: 12px; right: 12px; font-weight: 700; pointer-events: none; }
+.tip { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; color: var(--ink); pointer-events: none; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 14px; background: rgb(241 241 232 / .55); }
+.panel-card { position: relative; max-width: 290px; padding: 18px 20px; text-align: center; background: var(--paper); border: 1px solid var(--ink); border-bottom-width: 3px; border-radius: 6px; }
+.panel-card h3 { margin: 0 0 10px; font-size: var(--title); color: var(--red-text); }
+.panel-card p { margin: 0 0 14px; line-height: 1.5; }
+.play { min-height: 40px; padding: 6px 20px; border: 1px solid var(--ink); border-bottom-width: 3px; border-radius: 4px; background: var(--ink); color: var(--paper); font-weight: 700; }
+.pour { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 36px 12px 12px; }
+.pour .score { text-align: center; }
+.pour.perfect .score { font-size: var(--title); color: var(--red-text); }
+.mug { flex: 1 1 0; min-height: 0; width: 100%; overflow: visible; }
+.pour.perfect .mug { animation: cheer .7s cubic-bezier(.3,1.6,.5,1) 2; }
+@keyframes cheer { 30% { transform: translateY(-14px) rotate(-6deg); } 60% { transform: translateY(0) rotate(5deg); } }
+.hold { touch-action: none; }
+.latte { animation: appear .8s ease-out both; }
+@keyframes appear { from { opacity: 0; } }
 .steam path { animation: steam 1.8s ease-in-out infinite; }
 .steam path:nth-child(2) { animation-delay: .3s; }
 .steam path:nth-child(3) { animation-delay: .6s; }
 @keyframes steam { 0%, 100% { opacity: .15; transform: translateY(3px); } 50% { opacity: 1; transform: translateY(-2px); } }
-@media (max-width: 1100px) { .toys { grid-template-columns: minmax(0, 1fr); } .mover { width: 30%; } }
+.confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.confetti i { position: absolute; top: -14px; width: 8px; height: 13px; opacity: 0; animation: fall linear forwards; }
+@keyframes fall { 0% { opacity: 1; } 100% { opacity: 1; transform: translate(var(--drift), 110vh) rotate(720deg); } }
+.mail-open { color: var(--blue); font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.mail-open:hover { color: var(--red-text); }
+.mail form { display: grid; gap: 12px; margin-bottom: 14px; }
+.help.mail label { display: grid; gap: 5px; font-weight: 700; }
+.mail input, .mail textarea { width: 100%; padding: 8px 10px; font: 400 var(--sub)/1.3 var(--mono); font-size: var(--name); color: var(--ink); background: #fff; border: 1px solid var(--ink); border-radius: 3px; resize: vertical; }
+.mail .sends { display: flex; flex-wrap: wrap; gap: 8px; }
+/* full screen */
+html.arcade-open { overflow: hidden; }
+html.arcade-open .cursor { display: none !important; }
+html.has-cursor .arcade.big, html.has-cursor .arcade.big * { cursor: auto !important; }
+html.has-cursor .arcade.big button { cursor: pointer !important; }
+html.has-cursor .arcade.big canvas.paint { cursor: crosshair !important; }
+.arcade.big { position: fixed; inset: 0; z-index: 35; display: flex; flex-direction: column; margin: 0; border: 0; border-radius: 0; }
+.big .stage { flex: 1; min-height: 0; }
+.big .board:not([hidden]) { display: flex; flex-direction: column; height: 100%; }
+.big .game { flex: 1; height: auto; min-height: 0; }
+.big .easel { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
+.big .sheet { width: min(100cqw, 100cqh * 900 / 440); background: var(--paper); }
+@media (max-width: 1100px) { .arcade-top h3 { display: none; } .switch { margin-right: auto; } }
+@media (max-width: 760px) { .game { height: clamp(280px, 100vh - 90px, 340px); } .switch button { padding: 3px 8px; } }
+@media (max-height: 460px) { .big .kit { padding: 5px 8px; } }
 
 /* custom cursor */
 .cursor { display: none; }
