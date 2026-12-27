@@ -4,9 +4,9 @@ import { Overlay, type Phase } from './Overlay';
 
 /** Rowing seen from above: the river comes toward you, and the boat follows the mouse or a finger. */
 const GOAL = 300;
-const INK = '#262625', RED = '#f33a39', OLIVE = '#acb31e';
+const INK = '#262625', RED = '#f33a39', ORANGE = '#ff9a3d';
 
-type Thing = { x: number; y: number; w: number; h: number; type: 'log' | 'rock' | 'buoy' };
+type Thing = { x: number; y: number; w: number; h: number; type: 'log' | 'rock' | 'fish' };
 type World = { x: number | null; aim: number | null; d: number; gap: number; things: Thing[] };
 
 const fresh = (): World => ({ x: null, aim: null, d: 0, gap: 120, things: [] });
@@ -33,7 +33,7 @@ function boat(c: CanvasRenderingContext2D, x: number, y: number, d: number) {
   c.restore();
 }
 
-function obstacle(c: CanvasRenderingContext2D, { x, y, w, h, type }: Thing) {
+function obstacle(c: CanvasRenderingContext2D, { x, y, w, h, type }: Thing, d: number) {
   c.save();
   c.translate(x, y);
   c.lineWidth = 2.5; c.strokeStyle = INK; c.lineJoin = 'round';
@@ -50,8 +50,17 @@ function obstacle(c: CanvasRenderingContext2D, { x, y, w, h, type }: Thing) {
     }
     c.closePath(); c.fillStyle = '#b9b9b0'; c.fill(); c.stroke();
   } else {
-    c.arc(0, 0, w / 2, 0, Math.PI * 2); c.fillStyle = OLIVE; c.fill(); c.stroke();
-    c.beginPath(); c.arc(0, 0, w / 5, 0, Math.PI * 2); c.fillStyle = '#fffff8'; c.fill(); c.stroke();
+    // A fish swimming across, tail flicking.
+    c.scale(Math.round(x) % 2 ? 1 : -1, 1);
+    c.fillStyle = ORANGE;
+    c.save(); c.translate(-w * 0.24, 0); c.rotate(Math.sin(d / 16) * 0.28);
+    c.moveTo(0, 0); c.lineTo(-w * 0.28, -h * 0.5); c.quadraticCurveTo(-w * 0.18, 0, -w * 0.28, h * 0.5); c.closePath();
+    c.fill(); c.stroke(); c.restore();
+    c.beginPath();
+    c.moveTo(w / 2, 0); c.quadraticCurveTo(w * 0.1, -h * 0.85, -w * 0.3, 0); c.quadraticCurveTo(w * 0.1, h * 0.85, w / 2, 0);
+    c.fill(); c.stroke();
+    c.beginPath(); c.arc(w * 0.28, -3, 2.5, 0, Math.PI * 2); c.fillStyle = INK; c.fill();
+    c.beginPath(); c.moveTo(w * 0.1, -h * 0.28); c.quadraticCurveTo(w * 0.02, 0, w * 0.1, h * 0.28); c.stroke();
   }
   c.restore();
 }
@@ -60,18 +69,33 @@ function river(c: CanvasRenderingContext2D, W: number, H: number, left: number, 
   c.fillStyle = '#dfe3bd'; c.fillRect(0, 0, W, H);                    // banks
   c.fillStyle = '#bcc0ea'; c.fillRect(left, 0, wide, H);              // water
   c.fillStyle = INK; c.fillRect(left - 2, 0, 2, H); c.fillRect(left + wide, 0, 2, H);
-  c.strokeStyle = '#fffff8'; c.lineWidth = 2.5; c.lineCap = 'round';
-  for (let i = 0; i < 14; i++) {                                      // ripples
-    const x = left + 20 + ((i * 137) % Math.max(1, wide - 60)), y = ((i * 97 + far) % (H + 40)) - 20;
-    c.beginPath(); c.arc(x, y, 8, 0.2, Math.PI - 0.2); c.arc(x + 15, y, 8, 0.2, Math.PI - 0.2); c.stroke();
+  // Long, gentle current lines flowing down the river.
+  c.save();
+  c.beginPath(); c.rect(left, 0, wide, H); c.clip();
+  c.strokeStyle = 'rgb(255 255 248 / .75)'; c.lineWidth = 3; c.lineCap = 'round';
+  const span = H + 160;
+  for (let i = 0; i < 11; i++) {
+    const x = left + (((i * 0.382 + 0.08) % 1) * 0.86 + 0.07) * wide;
+    const top = ((i * 211 + far * (1 + (i % 3) * 0.12)) % span) - 110, long = 46 + (i % 3) * 22;
+    c.beginPath();
+    for (let t = 0; t <= long; t += 4) c.lineTo(x + Math.sin((t / long) * Math.PI * 2) * 5, top + t);
+    c.stroke();
   }
-  for (const [side, edge] of [[0, left], [1, W - left - wide]]) {     // trees on each bank
+  c.restore();
+  for (const [side, edge] of [[0, left], [1, W - left - wide]]) {     // pine trees on each bank
     if (edge < 34) continue;
     for (let i = 0; i < 6; i++) {
       const at = 17 + ((i * 53 + side * 29) % Math.max(1, edge - 34));
-      const x = side ? W - at : at, y = ((i * 131 + side * 70 + far) % (H + 60)) - 30;
-      c.fillStyle = i % 2 ? OLIVE : '#8f9a2c'; c.strokeStyle = INK; c.lineWidth = 2;
-      c.beginPath(); c.arc(x, y, 13 + (i % 3) * 2, 0, Math.PI * 2); c.fill(); c.stroke();
+      const x = side ? W - at : at, y = ((i * 131 + side * 70 + far) % (H + 60)) - 30, size = 1 + (i % 3) * 0.18;
+      c.save();
+      c.translate(x, y); c.scale(size, size);
+      c.strokeStyle = INK; c.lineWidth = 2; c.lineJoin = 'round';
+      c.fillStyle = '#8a5a3b'; c.fillRect(-3, 12, 6, 8);
+      c.fillStyle = i % 2 ? '#7f9a3a' : '#66853a';
+      c.beginPath();
+      c.moveTo(0, -22); c.lineTo(10, -6); c.lineTo(5, -6); c.lineTo(14, 12); c.lineTo(-14, 12); c.lineTo(-5, -6); c.lineTo(-10, -6);
+      c.closePath(); c.fill(); c.stroke();
+      c.restore();
     }
   }
 }
@@ -149,9 +173,9 @@ export function River({ active }: { active: boolean }) {
         w.things = w.things.filter((t) => t.y < H + 60);
         w.gap -= speed * dt;
         if (w.gap <= 0 && w.d / 25 < GOAL - 30) {
-          const type = (['log', 'rock', 'buoy'] as const)[Math.floor(Math.random() * 3)];
-          const tw = type === 'log' ? 90 + Math.random() * 50 : type === 'rock' ? 46 + Math.random() * 26 : 34;
-          const th = type === 'log' ? 28 : type === 'rock' ? tw * 0.85 : 34;
+          const type = (['log', 'rock', 'fish'] as const)[Math.floor(Math.random() * 3)];
+          const tw = type === 'log' ? 90 + Math.random() * 50 : type === 'rock' ? 46 + Math.random() * 26 : 58;
+          const th = type === 'log' ? 28 : type === 'rock' ? tw * 0.85 : 30;
           // Every other one heads for the boat, so sitting still never wins.
           const at = Math.random() < 0.5 ? w.x : left + Math.random() * wide;
           w.things.push({ type, w: tw, h: th, x: clamp(at, left + tw / 2 + 4, left + wide - tw / 2 - 4), y: -40 });
@@ -168,7 +192,7 @@ export function River({ active }: { active: boolean }) {
         c.fillStyle = (i + j) % 2 ? '#fffff8' : INK;
         c.fillRect(left + i * 14, line - j * 14, Math.min(14, wide - i * 14), 14);
       }
-      for (const t of w.things) obstacle(c, t);
+      for (const t of w.things) obstacle(c, t, w.d);
       boat(c, w.x, y, w.d);
       // Where the next obstacle is compared with the boat, for the automated test that plays the game.
       const next = w.things.filter((t) => t.y - t.h / 2 < y + 50).sort((a, b) => b.y - a.y)[0];

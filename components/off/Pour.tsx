@@ -4,7 +4,7 @@ import { Confetti } from './Confetti';
 import { Cup, drinks } from './Cup';
 
 /** Hold to pour, let go on the line. */
-const SPEED = 45;      // percent of the cup per second
+const SPEED = 55;      // percent of the cup per second
 const SLACK = 4;       // how close to the line still counts
 const MOST = 112;      // past this the cup has overflowed
 
