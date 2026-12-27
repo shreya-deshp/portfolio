@@ -169,6 +169,12 @@ async def main():
     c,p=await new(reduced_motion='reduce'); await p.goto(B+'/'); await settle(p)
     ok(not await p.evaluate("document.documentElement.classList.contains('intro')"),'reduced motion skips intro')
     await p.keyboard.press('w'); await settle(p); ok(path(p)=='/work/','nav with reduced motion'); await c.close()
+    # About photo pile
+    c,p=await new(); await c.add_init_script("sessionStorage.setItem('introSeen','1')"); await p.goto(B+'/about/'); await settle(p)
+    num=p.locator('.caption small').first; ok(await num.inner_text()=='1/10','pile starts at first photo')
+    await p.locator('.pile').click(); ok(await num.inner_text()=='2/10','pile click goes to next')
+    await p.keyboard.press('ArrowLeft'); ok(await num.inner_text()=='1/10','pile left arrow goes back')
+    await p.keyboard.press('ArrowLeft'); ok(await num.inner_text()=='10/10' and path(p)=='/about/','pile wraps and stays on page'); await c.close()
     # all pages: desktop + mobile
     for name,kw in [('desk',{}),('tablet',{'viewport':{'width':900,'height':1100}}),('mob',{'viewport':{'width':375,'height':740},'is_mobile':True,'has_touch':True}),('tiny',{'viewport':{'width':320,'height':640},'is_mobile':True,'has_touch':True})]:
         c,p=await new(**kw); await c.add_init_script("sessionStorage.setItem('introSeen','1')")

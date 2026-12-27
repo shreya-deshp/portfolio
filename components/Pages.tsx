@@ -6,6 +6,7 @@ import { cards, explanatory, playground, projects } from '@/lib/projects';
 import { site } from '@/lib/site';
 import { Frame } from './Frame';
 import { useGo } from './nav';
+import { Photos } from './off/Photos';
 import { OffClock } from './OffClock';
 import { CardTop, Img, ProjectCard } from './ProjectCard';
 
@@ -94,6 +95,7 @@ export function About() {
       <p className="lede">Hi, I’m Shreya! I like making things, on screens and off.</p>
       <p>I study graphic design at Virginia Tech, and I’m a little nosy about people. Why did you tap that? Why do you love that brand? I want to know, then design around it.</p>
       <p>This past summer I was at the National Gallery of Art, figuring out how AI could help the people who work there. Before that I made interactive pieces for a museum exhibit about soil (yes, soil) and did UX at Explanatory AI.</p>
+      <Photos />
       <OffClock />
     </Frame>
   );
