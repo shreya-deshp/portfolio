@@ -1,3 +1,4 @@
+import { asset } from './asset';
 export type Block =
   | { p: string }
   | { h: string }
@@ -674,10 +675,16 @@ export const playground: Project[] = [
     meta: [
       ['Type', 'Class project, Advanced Typography'],
       ['When', 'Spring 2026'],
-      ['Made', ['18 × 24 poster', 'Written statement', 'Text layout']],
+      ['Made', ['18 × 24 poster', 'Poem', 'Text layout']],
     ],
-    files: [],
+    filesTitle: 'MY POEM',
+    filesNote: 'Don’t skip my poem, it’s on the left',
+    files: [{ label: 'Read my poem (PDF)', href: asset('tolerance-poem.pdf') }],
     sections: [
+      s('poem', 'My poem',
+        { p: 'I wrote this to hang next to the poster, and I think it’s my best work. Give it a read!' },
+        { img: 'tolerance-poem', alt: 'My poem about tolerance, set in two columns between big scattered black and yellow letters that spell out the word' },
+        { link: asset('tolerance-poem.pdf'), label: 'Open it full size ↗' }),
       s('movement', 'The Tolerance Project',
         { p: 'The Tolerance Project is a traveling poster show, founded and curated by artist and activist Mirko Ilić. Artists around the world get one direction: illustrate the word “tolerance” in their own language.' },
         { p: 'It is meant to reach people who don’t usually visit galleries or museums.' },
@@ -687,7 +694,7 @@ export const playground: Project[] = [
         { p: 'You can only tolerate something you don’t agree with. If you see nothing wrong with it, you’re just approving of it.' },
         { p: 'So tolerance means living alongside the difference without trying to silence it, or forcing anyone to approve. It has limits too: too much of it can turn into looking away while someone gets hurt.' }),
       s('gallery', 'At the gallery',
-        { p: 'The poster went up in an art gallery, clipped to a wooden wall beside exposed brick, with my written statement next to it.' },
+        { p: 'The poster went up in an art gallery, clipped to a wooden wall beside exposed brick, with my poem next to it.' },
         { p: 'Mirko Ilić, who founded the whole movement, came to visit.' }),
     ],
   },
@@ -826,7 +833,7 @@ export const cards: Record<string, { title: string; tag: string; line: string }>
   'weather-gov': { title: 'NOAA Redesign', tag: 'Website', line: 'Clearer paths to weather alerts.' },
   'pre-faint': { title: 'EpiMonitor', tag: 'Team concept', line: 'Warns people before they faint.' },
   'explanatory-ai': { title: 'Explanatory AI', tag: 'Internship', line: 'Landing page design and AI testing.' },
-  'tolerance-poster': { title: 'Tolerance Poster', tag: 'Poster', line: 'Shown at a gallery for the Tolerance Project.' },
+  'tolerance-poster': { title: 'Tolerance Poster', tag: 'Poster', line: 'Shown at a gallery. My poem’s inside, read it!' },
   'arabic-type': { title: 'Arabic Type Spreads', tag: 'Print', line: 'Patterns built from an Arabic typeface.' },
   'book-spread': { title: 'Book Spread Animation', tag: 'Motion', line: 'Made at a Carnegie Mellon summer program.' },
   spectral: { title: 'Spectral Exploration', tag: 'Web + type', line: 'A website built around one typeface.' },
