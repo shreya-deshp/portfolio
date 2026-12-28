@@ -2,7 +2,7 @@ export const site = {
   name: 'Shreya Deshpande',
   email: 'shreyad@vt.edu',
   linkedin: 'https://www.linkedin.com/in/-shreya-deshpande/',
-  updated: '12.27.26',
+  updated: '12.28.26',
 };
 
 /** One list drives the menu, the keycaps, the shortcuts and the help panel. */

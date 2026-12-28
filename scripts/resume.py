@@ -18,7 +18,7 @@ def face(weight):
     buf = io.BytesIO(); font.save(buf)
     return f"@font-face{{font-family:CM;font-weight:{weight};src:url(data:font/ttf;base64,{base64.b64encode(buf.getvalue()).decode()})}}"
 
-work = [('EpiMonitor', 'Pre-Faint interface', 'pre-faint'), ('Trace', 'AR wayfinding app', 'trace'),
+work = [('EpiMonitor', 'Pre-Faint interface', 'pre-faint'), ('Point of Departure', 'Brand and web design', 'point-of-departure'),
         ('NGA', 'AI training program', 'national-gallery-of-art')]
 skills = ['Adobe Suite', 'Figma', 'Branding', 'Logo Design', 'User Research', 'Wireframing & Prototyping', 'SVGs', 'HTML']
 jobs = [
