@@ -22,6 +22,9 @@ work = [('EpiMonitor', 'Pre-Faint interface', 'pre-faint'), ('Trace', 'AR wayfin
         ('NGA', 'AI training program', 'national-gallery-of-art')]
 skills = ['Adobe Suite', 'Figma', 'Branding', 'Logo Design', 'User Research', 'Wireframing & Prototyping', 'SVGs', 'HTML']
 jobs = [
+  ('Creative & Environmental Education', 'SEEDS Blacksburg Nature Center · Blacksburg, VA', 'Nov 2026 – Present', [
+    'Create nature-inspired art in a setting rooted in care for the natural world',
+    'Engage children in hands-on, imaginative art-making that connects them more deeply with their environment']),
   ('Digital Services Intern · AI Research', 'National Gallery of Art · Project Management Team · Washington, D.C.', 'Jun 2026 – Aug 2026', [
     'Interned on the project management team, researching and prototyping agentic AI applications to improve operational efficiency',
     'Built and tested a prototype showing how AI agents coordinate tasks and share information across teams',
@@ -36,9 +39,6 @@ jobs = [
     'Animated an interactive multi-agent collaboration sequence for the decision intelligence platform',
     'Wireframed and prototyped the landing page; tested the AI models',
     'Contributed to the company brand guide']),
-  ('Creative & Environmental Education', 'SEEDS Blacksburg Nature Center · Blacksburg, VA', 'Present', [
-    'Create nature-inspired art in a setting rooted in care for the natural world',
-    'Engage children in hands-on, imaginative art-making that connects them more deeply with their environment']),
   ('Gallery Assistant', 'Perspective Gallery at Virginia Tech · Blacksburg, VA', 'Mar 2025 – Present', [
     'Greet patrons and provide detailed information on current exhibits',
     'Assist with exhibit installation and reception setup and cleanup',
