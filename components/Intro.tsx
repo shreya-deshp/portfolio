@@ -99,7 +99,10 @@ export function Intro() {
         <Kinetic text={last} base={300} peak={900} radius={220} />
       </p>
       <div className="intro-fade intro-route" aria-hidden="true"><span /><i /></div>
-      <p className="intro-fade intro-line">Graphic design + HCI + advertising at Virginia Tech. I design things that help people feel sure of where they are.</p>
+      <p className="intro-fade intro-line">
+        <span>Graphic design + HCI + advertising at Virginia Tech.</span>{' '}
+        <span>I design things that help people feel sure of where they are.</span>
+      </p>
       <div className="intro-fade intro-actions">
         <button type="button" className="enter" onClick={leave}>Enter <kbd>↵</kbd></button>
         <ul aria-label="Go straight to">

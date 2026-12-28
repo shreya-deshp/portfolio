@@ -163,7 +163,7 @@ export const projects: Project[] = [
     ],
     sections: [
       s('overview', 'Project Snapshot',
-        { p: 'In ten weeks I designed an AI training program for the museum’s Technology & Digital Services department, grounded in staff interviews and a registry of the AI use cases already happening there.' },
+        { p: 'In ten weeks, I designed an AI training program for the museum’s Technology & Digital Services department, grounded in staff interviews and a registry of the AI use cases already happening there.' },
         { p: 'I also prototyped how AI agents could coordinate tasks and share information between teams. This case study focuses on the training program.' }),
       s('problem', 'Problem Statement',
         { p: 'Staff already use AI every day, but each person does it alone, with different tools, personal safeguards and no shared standard.' },
@@ -280,7 +280,7 @@ export const projects: Project[] = [
           'Let family follow along while the rider controls what they see?',
         ] }),
       s('insights', 'Research and Insights',
-        { p: 'I turned the interview into an affinity map with ten clusters, then pulled out six themes and six needs. From there I built a persona, an empathy map, a journey map and a competitive audit.' },
+        { p: 'I turned the interview into an affinity map with ten clusters, then pulled out six themes and six needs. From there, I built a persona, an empathy map, a journey map and a competitive audit.' },
         { img: 'pod-affinity', alt: 'Affinity map: interview notes on pink sticky notes, grouped into clusters.', caption: 'Affinity map.' },
         { dl: [
           ['Trust is the product', 'Customers choose the company because they expect the ride to show up. So: lead with ride status.'],
@@ -289,7 +289,7 @@ export const projects: Project[] = [
           ['Upscale, not loud', 'The owner did not want vans that look like billboards. So: a quiet mark and name, no phone numbers.'],
           ['The competition sells A to B', 'Uber and Lyft are fast but impersonal, limousines are polished but traditional. So: premium, personal and local.'],
         ] },
-        { p: 'In the competitive audit I looked at Hooptie Ride, Executive Town Car, Ride Source and Beats Per Mile. None had a distinctive brand personality.' }),
+        { p: 'In the competitive audit, I looked at Hooptie Ride, Executive Town Car, Ride Source and Beats Per Mile. None had a distinctive brand personality.' }),
       s('users', 'Who I Designed For',
         { p: 'Shannon Carter, 57, is a retired professor in Blacksburg who often takes early flights to see family. I built her from the worries the owner described.' },
         { dl: [
@@ -390,13 +390,13 @@ export const projects: Project[] = [
           { img: 'pod-week', alt: 'A week out: your trip is 1 week away, still on, with what happens next.' },
           { img: 'pod-twodays', alt: 'Two days out: still on, meet your driver Mike, with Sam on standby.' },
           { img: 'pod-changed', alt: 'Mike can’t make it: still on, meet your new driver Sam, same pickup time.' },
-        ], caption: 'A week out it says the ride is still on. Two days out she meets Mike, with Sam standing by. If Mike can’t make it, Sam takes over and the pickup time stays the same.' },
+        ], caption: 'A week out, it says the ride is still on. Two days out, she meets Mike, with Sam standing by. If Mike can’t make it, Sam takes over and the pickup time stays the same.' },
         { row: [
           { img: 'pod-enroute', alt: 'Pickup night: Sam is on the way, arriving in 12 minutes, with a map.' },
           { img: 'pod-arrived', alt: 'Outside: Sam has arrived, check the van and plate before you get in.' },
           { img: 'pod-message', alt: 'Message Sam: a short chat about being on the way out.' },
         ], caption: 'Pickup night shows minutes first, then the map. Outside, she matches the van and plate, and can send Sam a quick word.' },
-        { p: 'At any point after booking she can send family a read-only link and choose what it shows, including whether they see her pickup address.' },
+        { p: 'At any point after booking, she can send family a read-only link and choose what it shows, including whether they see her pickup address.' },
         { link: 'https://www.figma.com/proto/u7VuVXGLdjw8kLJEM3PlvB/HiFis-POD', label: 'Try the prototype' },
         { h: 'Five worries, five choices' },
         { dl: [

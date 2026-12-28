@@ -45,7 +45,7 @@ export function OffClock() {
   return (
     <section className="off" aria-labelledby="off-title">
       <h2 className="sub-head" id="off-title">Off the clock</h2>
-      <p>I love arts and crafts. In my downtime I paint, bike, row and try different coffee shops. Go on, try them:</p>
+      <p>I love arts and crafts. In my downtime, I paint, bike, row and try different coffee shops. Go on, try them:</p>
       <div ref={box} data-game={game} className={`arcade ${big ? 'big' : ''}`}>
         <div className="arcade-top">
           <h3>{games.find((g) => g.id === game)!.title}</h3>

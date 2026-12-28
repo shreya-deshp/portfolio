@@ -73,7 +73,7 @@ export function Playground() {
   return (
     <Frame left={<Profile />}>
       <h1 className="title" tabIndex={-1}>PLAYGROUND</h1>
-      <div className="cards">
+      <div className="cards pairs">
         {playground.map((p, i) => <ProjectCard key={p.slug} p={p} n={i + 1} eager={i < 2} />)}
       </div>
     </Frame>
@@ -94,7 +94,7 @@ export function About() {
       <h1 className="title" tabIndex={-1}>About</h1>
       <p className="lede">Hi, I’m Shreya! I like making things, on screens and off.</p>
       <p>I study graphic design at Virginia Tech, and I’m a little nosy about people. Why did you tap that? Why do you love that brand? I want to know, then design around it.</p>
-      <p>This past summer I was at the National Gallery of Art, figuring out how AI could help the people who work there. Before that I made interactive pieces for a museum exhibit about soil (yes, soil) and did UX at Explanatory AI.</p>
+      <p>This past summer, I was at the National Gallery of Art, figuring out how AI could help the people who work there. Before that, I made interactive pieces for a museum exhibit about soil (yes, soil) and did UX at Explanatory AI.</p>
       <Photos />
       <OffClock />
     </Frame>
@@ -102,7 +102,7 @@ export function About() {
 }
 
 const jobs: [string, string, string, string[]][] = [
-  ['Digital Services Intern', 'National Gallery of Art · Washington, D.C.', 'Jun – Aug 2026', ['Interned on the project management team, researching and prototyping agentic AI applications to improve operational efficiency', 'Built and tested a prototype showing how AI agents coordinate tasks and share information across teams', 'Researched AI use across Digital Services (8 staff interviews, 39-entry use case registry) and designed five personas for an AI training program', 'Worked within brand guidelines and government graphic standards']],
+  ['Digital Services Intern · AI Research', 'National Gallery of Art · Washington, D.C.', 'Jun – Aug 2026', ['Interned on the project management team, researching and prototyping agentic AI applications to improve operational efficiency', 'Built and tested a prototype showing how AI agents coordinate tasks and share information across teams', 'Researched AI use across Digital Services (8 staff interviews, 39-entry use case registry) and designed five personas for an AI training program', 'Worked within brand guidelines and government graphic standards']],
   ['Interactive Exhibit Design Assistant', 'VT Institute for Creativity, Arts, and Technology · Blacksburg, VA', 'Jan – May 2026', ['Designed digital and interactive components for a USDA-grant museum exhibit on soil health', 'Guided the visual direction of graphic and illustrative elements to boost visitor engagement', 'Supported educational outreach for the Science Museum of Western Virginia']],
   ['UX Design Intern', 'Explanatory AI · Tysons Corner, VA', 'Aug 2025 – Mar 2026', ['Designed brand assets, including company logos and scalable SVGs', 'Animated an interactive multi-agent collaboration sequence for the decision intelligence platform', 'Wireframed and prototyped the landing page; tested the AI models', 'Contributed to the company brand guide']],
   ['Gallery Assistant', 'Perspective Gallery at Virginia Tech', 'Mar 2025 – present', ['Greet patrons, assist with installations and receptions, and lead a weekly painting workshop']],
