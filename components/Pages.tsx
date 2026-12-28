@@ -73,7 +73,7 @@ export function Playground() {
   return (
     <Frame left={<Profile />}>
       <h1 className="title" tabIndex={-1}>PLAYGROUND</h1>
-      <div className="cards pairs">
+      <div className="cards">
         {playground.map((p, i) => <ProjectCard key={p.slug} p={p} n={i + 1} eager={i < 2} />)}
       </div>
     </Frame>

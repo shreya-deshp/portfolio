@@ -14,7 +14,6 @@ export type ShellState = {
   toggleMenu: () => void;
   toggleHelp: () => void;
   home: (e: MouseEvent) => void;
-  cover: () => void;
 };
 export const ShellContext = createContext<ShellState>(null!);
 
@@ -67,7 +66,7 @@ type Item = { id: string; name: string; href: string };
 
 /** The "PAGES:" index. Keycaps are part of the menu, so the shortcuts are never hidden. */
 function Pages() {
-  const { path, keysOn, pressed, menu, toggleHelp, cover } = useContext(ShellContext);
+  const { path, keysOn, pressed, menu, toggleHelp, home } = useContext(ShellContext);
   const go = useGo();
   const expanded = !/^\/(work|playground)\/./.test(path); // hidden on a single project's page
   const lists: Record<string, Item[]> = {
@@ -98,7 +97,7 @@ function Pages() {
             <Link
               className="page"
               href={n.href}
-              onClick={(e) => { if (modified(e)) return; e.preventDefault(); if (n.href === '/') return cover(); go(n.href); }}
+              onClick={(e) => { if (modified(e)) return; if (n.href === '/') return home(e); e.preventDefault(); go(n.href); }}
               aria-current={active(n.href) ? 'page' : undefined}
               aria-keyshortcuts={keysOn ? n.key.toUpperCase() : undefined}
             >

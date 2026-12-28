@@ -372,22 +372,6 @@ html.routing figure.hero { view-transition-name: none; }
 html.routing::view-transition-old(root), html.routing::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-group(route) { z-index: 5; }
 
-/* Wide screens: larger type and pictures on the list and text pages, so they don't sit in empty space. */
-@media (min-width: 1100px) {
-  .columns:not(.case) .center { font-size: var(--name); }
-  .columns:not(.case) .center :is(p, li, dd, dt) { line-height: 1.55; }
-  .columns:not(.case) .center .card-top { line-height: 1.16; }
-  .columns:not(.case) .center .card h2 { font-size: var(--sub); }
-  .prose .center .job h2 { font-size: var(--sub); }
-  .prose .center h2.sub-head, .prose .center .off h2 { font-size: var(--title); }
-  .prose .center .lede, .prose .center .lead { font-size: var(--title); }
-  .prose .center .rows.contact > div { padding: 30px 0; }
-  .prose .center .rows.contact .email { font-size: var(--sub); }
-  .prose .center .rows.contact dd { font-size: var(--sub); }
-  .prose .center .pile { height: 430px; }
-}
-.cards.pairs { grid-template-columns: repeat(auto-fill, minmax(max(230px, 40%), 1fr)); }
-
 /* contact */
 .lead { font-size: var(--name); margin-bottom: 28px; }
 .rows.contact > div { align-items: center; padding: 16px 0; }

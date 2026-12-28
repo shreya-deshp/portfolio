@@ -48,23 +48,6 @@ export function Shell({ children }: { children: ReactNode }) {
     setCursorOn(store.get('cursor') !== 'off');
   }, []);
 
-  const wantCover = useRef(false);
-
-  const showCover = useCallback(() => {
-    window.scrollTo(0, 0);
-    setMenu(false);
-    document.documentElement.classList.add('intro');
-    window.dispatchEvent(new Event('intro:replay'));
-  }, []);
-
-  // "Home" (the H key and the menu entry) is the opening screen with the name, from any page.
-  const cover = useCallback(() => {
-    if (dialog.current?.open) dialog.current.close();
-    if (path === '/') return showCover();
-    wantCover.current = true;
-    router.push('/');
-  }, [path, router, showCover]);
-
   const focusHeading = useCallback(() => {
     const h = document.querySelector<HTMLElement>('main h1');
     h?.focus({ preventScroll: true });
@@ -113,9 +96,8 @@ export function Shell({ children }: { children: ReactNode }) {
     last.current = path;
     // Resolve right away: animation frames are paused while a view transition is waiting.
     arrived.current?.(); arrived.current = null;
-    if (path === '/' && wantCover.current) { wantCover.current = false; showCover(); return; }
     setTimeout(focusHeading, 0);
-  }, [path, focusHeading, showCover]);
+  }, [path, focusHeading]);
 
   const toggleHelp = useCallback(() => {
     const d = dialog.current;
@@ -143,23 +125,28 @@ export function Shell({ children }: { children: ReactNode }) {
       e.preventDefault();
       setPressed(k);
       setTimeout(() => setPressed(''), 220);
-      if (k === 'h') { if (!inIntro) cover(); return; }
-      if (inIntro) window.dispatchEvent(new Event('intro:finish'));
+      if (inIntro) {
+        if (k === 'h') { window.dispatchEvent(new Event('intro:leave')); return; }
+        window.dispatchEvent(new Event('intro:finish'));
+      }
       go(hit.href);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [keysOn, go, toggleHelp, cover]);
+  }, [keysOn, go, toggleHelp]);
 
   // The name goes home, and on the home page replays the opening screen.
   const home = (e: React.MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     if (path !== '/' || reducedMotion()) return go('/');
-    showCover();
+    window.scrollTo(0, 0);
+    setMenu(false);
+    document.documentElement.classList.add('intro');
+    window.dispatchEvent(new Event('intro:replay'));
   };
 
-  const shell: ShellState = { path, keysOn, pressed, menu, toggleMenu: () => setMenu((m) => !m), toggleHelp, home, cover };
+  const shell: ShellState = { path, keysOn, pressed, menu, toggleMenu: () => setMenu((m) => !m), toggleHelp, home };
 
   return (
     <GoContext.Provider value={go}>

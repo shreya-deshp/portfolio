@@ -33,20 +33,10 @@ async def main():
         await p.keyboard.press(k); await settle(p)
         ok(path(p)==want,f'{k} -> {want} (got {path(p)})')
         ok(await p.evaluate("document.activeElement.tagName")=='H1',f'{k} focuses h1 (got {await p.evaluate("document.activeElement.outerHTML.slice(0,60)")})')
-    for k,w in [('w','/work/'),('p','/playground/'),('a','/about/'),('r','/resume/'),('c','/contact/'),('W','/work/')]:
+    for k,w in [('w','/work/'),('p','/playground/'),('a','/about/'),('r','/resume/'),('c','/contact/'),('h','/'),('W','/work/')]:
         await press(k,w)
         cur=await p.locator('nav#nav a.page[aria-current=page]').all_inner_texts()
         ok(len(cur)==1,f'{k}: one active nav item {cur}')
-    # H (and "Home" in the menu) is the opening screen with the name, from any page
-    intro="document.documentElement.classList.contains('intro')"
-    await p.keyboard.press('h'); await settle(p)
-    ok(path(p)=='/' and await p.evaluate(intro) and await p.evaluate("document.activeElement.classList.contains('enter')"),'h shows the opening screen')
-    await p.keyboard.press('h'); await settle(p); ok(await p.evaluate(intro),'h stays on the opening screen')
-    await p.keyboard.press('Enter'); await p.wait_for_timeout(1500); ok(not await p.evaluate(intro),'Enter goes on to the home page')
-    await p.keyboard.press('h'); await settle(p); ok(await p.evaluate(intro),'h on the home page shows the opening screen')
-    await p.keyboard.press('a'); await settle(p); ok(path(p)=='/about/' and not await p.evaluate(intro),'shortcut leaves the opening screen')
-    await p.locator('#nav a.page',has_text='Home').click(); await settle(p); ok(path(p)=='/' and await p.evaluate(intro),'menu Home shows the opening screen')
-    await p.keyboard.press('w'); await settle(p); ok(path(p)=='/work/','back to UX design')
     # help panel
     await p.keyboard.press('Shift+?'); await p.wait_for_timeout(200)
     ok(await p.evaluate("document.querySelector('dialog.help:not(.mail)').open"),'? opens help')
@@ -102,9 +92,7 @@ async def main():
     ok(await p.evaluate("scrollY")<50,'next starts at top')
     await p.keyboard.press('g'); ok(await p.evaluate("document.documentElement.classList.contains('grid-on')"),'g grid on')
     await p.keyboard.press('Escape'); ok(not await p.evaluate("document.documentElement.classList.contains('grid-on')"),'esc grid off')
-    async def home():
-        await p.keyboard.press('h'); await settle(p); await p.keyboard.press('Escape'); await p.wait_for_timeout(1500)
-    await home()
+    await p.keyboard.press('h'); await settle(p)
     ok('you are here' not in (await p.content()).lower(),'entrance words removed')
     await p.locator('#nav .sub a',has_text='Spectral Exploration').click(); await p.wait_for_timeout(1500)
     ok(path(p)=='/playground/spectral/','page list opens the project page')
@@ -114,13 +102,13 @@ async def main():
     await p.locator('#p-book-spread figure').click(force=True); await settle(p)
     ok(path(p)=='/playground/book-spread/','whole playground card opens its page')
     await p.locator('.right .step').first.click(); await settle(p); ok(path(p)=='/playground/spectral/','next stays in playground')
-    await home()
+    await p.keyboard.press('h'); await settle(p)
     ok(await p.title()=='Shreya Deshpande Portfolio','home tab title')
     await p.keyboard.press('w'); await settle(p)
     ok(await p.locator('main .card').count()==6,'UX design lists every project')
     await p.locator('#nav .sub a',has_text='EpiMonitor').click(); await p.wait_for_timeout(1500)
     ok(await p.evaluate("document.activeElement.id")=='p-pre-faint' and path(p)=='/work/','page list scrolls to card')
-    await home()
+    await p.keyboard.press('h'); await settle(p)
     ok(await p.locator('main .card').count()==3,'home shows three picked projects')
     await p.evaluate("scrollTo(0,0)")
     # back button and the locked card
@@ -159,7 +147,7 @@ async def main():
     ok(path(q)=='/about/' and await q.locator('dialog.mail[open]').count()==1,'coffee popup opens and keeps the keys')
     await c2.close()
     # replay
-    await home(); await p.click('.brand'); await p.wait_for_timeout(300)
+    await p.keyboard.press('h'); await settle(p); await p.click('.brand'); await p.wait_for_timeout(300)
     ok(await p.evaluate("document.documentElement.classList.contains('intro')"),'name replays intro')
     await p.keyboard.press('Escape'); await settle(p); await p.wait_for_timeout(600)
     ok(not await p.evaluate("document.documentElement.classList.contains('intro')"),'Esc leaves intro')
