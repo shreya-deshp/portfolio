@@ -65,9 +65,9 @@ html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; background
 body {{ width: 8.5in; height: 11in; padding: .48in .5in .4in; display: flex; flex-direction: column; overflow: hidden;
   font: 400 8.3pt/1.42 CM, monospace; color: #262625; font-variant-ligatures: none; }}
 a {{ color: #434cd2; font-weight: 700; text-decoration-color: #bfbfba; text-underline-offset: 2px; }}
-header {{ display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #dadad4; }}
-h1 {{ display: flex; align-items: center; gap: 9px; font-size: 17pt; line-height: 1; }}
-h1 svg {{ width: 18px; height: 18px; fill: #f33a39; }}
+header {{ display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid #dadad4; }}
+h1 {{ font-size: 17pt; line-height: 1; }}
+h1 svg {{ width: 18px; height: 18px; fill: #f33a39; margin-right: 9px; vertical-align: -1px; }}
 .role, h2, .when {{ color: #f33a39; }}
 .role {{ font-weight: 700; }}
 .cols {{ flex: 1; display: grid; grid-template-columns: 1.72in 1fr; min-height: 0; }}
@@ -81,9 +81,9 @@ aside div:last-child {{ border: 0; }}
 .title {{ font-size: 15pt; color: #acb31e; margin-bottom: 6px; }}
 section {{ padding: 8px 0 8.5px; border-bottom: 1px solid #dadad4; }}
 section:last-child {{ border: 0; }}
-.row {{ display: flex; justify-content: space-between; gap: 10px; }}
+.row {{ display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }}
 h3 {{ font-size: 8.5pt; }}
-.when {{ white-space: nowrap; }}
+.when {{ white-space: nowrap; font-size: 8.5pt; }}
 ul {{ list-style: none; margin-top: 2px; }}
 li {{ padding-left: 11px; text-indent: -11px; }}
 li::before {{ content: "– "; white-space: pre; }}
