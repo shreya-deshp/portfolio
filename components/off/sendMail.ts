@@ -4,7 +4,7 @@ import { site } from '@/lib/site';
  * Emails a note from a visitor to site.email through FormSubmit (formsubmit.co), which turns a plain form post
  * into an email, so they need no mail app and give no address.
  * The post goes into a hidden frame so the visitor stays on the page. FormSubmit then forwards the frame to
- * /sent.html, which reports back; anything else counts as not sent.
+ * /sent/, which reports back; anything else counts as not sent.
  * The first ever send only emails an "Activate" link to site.email: press it once.
  */
 export function sendMail(fields: Record<string, string>, attachment: File | null, done: (ok: boolean) => void) {
@@ -33,7 +33,8 @@ export function sendMail(fields: Record<string, string>, attachment: File | null
   };
   for (const [name, value] of Object.entries(fields)) if (value) add(name, value);
   add('_captcha', 'false');
-  add('_next', `${location.origin}/sent.html`);
+  // Vercel serves public/sent.html at /sent/, and /sent.html is a "not found" page there.
+  add('_next', `${location.origin}/sent/`);
   add('_honey', '', 'text');
   if (attachment) {
     const files = new DataTransfer();
