@@ -36,7 +36,6 @@ jobs = [
     'Supported educational outreach and public awareness for the Science Museum of Western Virginia']),
   ('UX Design Intern', 'Explanatory AI · Tysons Corner, VA', 'Aug 2025 – Mar 2026', [
     'Designed brand assets, including company logos and scalable SVGs, to establish a consistent visual identity',
-    'Animated an interactive multi-agent collaboration sequence for the decision intelligence platform',
     'Wireframed and prototyped the landing page; tested the AI models',
     'Contributed to the company brand guide']),
   ('Gallery Assistant', 'Perspective Gallery at Virginia Tech · Blacksburg, VA', 'Mar 2025 – Present', [
