@@ -106,11 +106,15 @@ export function Paint() {
           <button key={name} type="button" className="ink" style={{ background: value }} aria-label={`${name} paint`} aria-pressed={ink === value} onClick={() => setInk(value)} />
         ))}
         {tools.map((t) => (<button key={t} type="button" className="chip" aria-pressed={tool === t} onClick={() => setTool(t)}>{t}</button>))}
-        <button type="button" className="chip" onClick={surprise}>Surprise me</button>
-        <button type="button" className="chip" onClick={clear}>Clear</button>
-        <button type="button" className="chip send" onClick={send} disabled={blank || mail === 'sending' || mail === 'sent'}>
-          {mail === 'sending' ? 'Sending…' : mail === 'sent' ? 'Sent, thank you!' : 'Send it to me →'}
-        </button>
+        <span className="kit-end">
+          <button type="button" className="chip" onClick={surprise}>Surprise me</button>
+          <button type="button" className="chip" onClick={clear}>Clear</button>
+        </span>
+        <span className="send-row">
+          <button type="button" className="chip send" onClick={send} disabled={blank || mail === 'sending' || mail === 'sent'}>
+            {mail === 'sending' ? 'Sending…' : mail === 'sent' ? 'Sent, thank you!' : 'Send it to me →'}
+          </button>
+        </span>
         <span className={mail === 'failed' ? 'send-note' : 'sr'} role="status">{mail === 'failed' ? 'That didn’t go through. Try again in a bit.' : mail === 'sent' ? 'Your drawing was sent.' : ''}</span>
       </div>
     </>
