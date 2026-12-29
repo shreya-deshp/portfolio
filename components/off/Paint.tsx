@@ -1,5 +1,6 @@
 'use client';
-import { useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { sendDrawing } from './sendDrawing';
 
 const inks = [['Red', '#f33a39'], ['Olive', '#acb31e'], ['Blue', '#434cd2'], ['Black', '#262625']];
 const tools = ['Brush', 'Hearts', 'Stars', 'Flowers'] as const;
@@ -38,6 +39,15 @@ export function Paint() {
   const [ink, setInk] = useState(inks[0][1]);
   const [tool, setTool] = useState<Tool>('Brush');
   const [blank, setBlank] = useState(true);
+  const [mail, setMail] = useState<'ready' | 'sending' | 'sent' | 'failed'>('ready');
+  const cancel = useRef<(() => void) | null>(null);
+  useEffect(() => () => cancel.current?.(), []);
+  // A changed picture can be sent again.
+  const changed = () => setMail((m) => (m === 'sending' ? m : 'ready'));
+  const send = () => {
+    setMail('sending');
+    cancel.current = sendDrawing(canvas.current!, (ok) => setMail(ok ? 'sent' : 'failed'));
+  };
 
   const pen = (color: string) => {
     const c = canvas.current!.getContext('2d')!;
@@ -61,6 +71,7 @@ export function Paint() {
     }
     last.current = to;
     setBlank(false);
+    changed();
   };
 
   // A burst of random shapes, for a quick picture without drawing.
@@ -71,11 +82,13 @@ export function Paint() {
       stamp(c, tools[1 + Math.floor(Math.random() * 3)], { x: 40 + Math.random() * (width - 80), y: 40 + Math.random() * (height - 80) }, 16 + Math.random() * 34);
     }
     setBlank(false);
+    changed();
   };
   const clear = () => {
     const el = canvas.current!;
     el.getContext('2d')!.clearRect(0, 0, el.width, el.height);
     setBlank(true);
+    changed();
   };
 
   return (
@@ -97,6 +110,10 @@ export function Paint() {
         <span className="gap-x" />
         <button type="button" className="chip" onClick={surprise}>Surprise me</button>
         <button type="button" className="chip" onClick={clear}>Clear</button>
+        <button type="button" className="chip send" onClick={send} disabled={blank || mail === 'sending' || mail === 'sent'}>
+          {mail === 'sending' ? 'Sending…' : mail === 'sent' ? 'Sent, thank you!' : 'Send it to me →'}
+        </button>
+        <span className={mail === 'failed' ? 'send-note' : 'sr'} role="status">{mail === 'failed' ? 'That didn’t go through. Try again in a bit.' : mail === 'sent' ? 'Your drawing was sent.' : ''}</span>
       </div>
     </>
   );

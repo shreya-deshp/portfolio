@@ -280,6 +280,9 @@ html.has-cursor canvas.paint { cursor: crosshair !important; }
 .chip[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
 .chip:active, .play:active { transform: translateY(1px); }
 .gap-x { width: 6px; }
+.chip.send { margin-left: auto; background: var(--ink); color: var(--paper); font-weight: 700; }
+.chip.send:disabled { background: none; color: var(--ink); border-style: dashed; opacity: .6; cursor: default; transform: none; }
+.send-note { flex-basis: 100%; text-align: right; }
 .game { position: relative; height: clamp(280px, 100vh - 90px, 388px); overflow: hidden; background: #f1f1e8; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .game:focus { outline: none; }
 .game > canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; }
