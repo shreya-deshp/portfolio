@@ -318,7 +318,8 @@ html.has-cursor canvas.paint { cursor: crosshair !important; }
 .mail form { display: grid; gap: 12px; margin-bottom: 14px; }
 .help.mail label { display: grid; gap: 5px; font-weight: 700; }
 .mail input, .mail textarea { width: 100%; padding: 8px 10px; font: 400 var(--sub)/1.3 var(--mono); font-size: var(--name); color: var(--ink); background: #fff; border: 1px solid var(--ink); border-radius: 3px; resize: vertical; }
-.mail .sends { display: flex; flex-wrap: wrap; gap: 8px; }
+.mail .sends { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mail .play:disabled { opacity: .6; cursor: default; transform: none; }
 /* full screen */
 html.arcade-open { overflow: hidden; }
 html.arcade-open .cursor { display: none !important; }

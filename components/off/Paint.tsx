@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { sendDrawing } from './sendDrawing';
+import { sendDrawing } from './sendMail';
 
 const inks = [['Red', '#f33a39'], ['Olive', '#acb31e'], ['Blue', '#434cd2'], ['Black', '#262625']];
 const tools = ['Brush', 'Hearts', 'Stars', 'Flowers'] as const;
