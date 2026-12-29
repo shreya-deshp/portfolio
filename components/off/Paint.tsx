@@ -105,9 +105,7 @@ export function Paint() {
         {inks.map(([name, value]) => (
           <button key={name} type="button" className="ink" style={{ background: value }} aria-label={`${name} paint`} aria-pressed={ink === value} onClick={() => setInk(value)} />
         ))}
-        <span className="gap-x" />
         {tools.map((t) => (<button key={t} type="button" className="chip" aria-pressed={tool === t} onClick={() => setTool(t)}>{t}</button>))}
-        <span className="gap-x" />
         <button type="button" className="chip" onClick={surprise}>Surprise me</button>
         <button type="button" className="chip" onClick={clear}>Clear</button>
         <button type="button" className="chip send" onClick={send} disabled={blank || mail === 'sending' || mail === 'sent'}>

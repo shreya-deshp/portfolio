@@ -279,7 +279,6 @@ html.has-cursor canvas.paint { cursor: crosshair !important; }
 .chip { min-height: 28px; padding: 3px 10px; border: 1px solid var(--ink); border-bottom-width: 2px; border-radius: 3px; }
 .chip[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
 .chip:active, .play:active { transform: translateY(1px); }
-.gap-x { width: 6px; }
 .chip.send { margin-left: auto; background: var(--ink); color: var(--paper); font-weight: 700; }
 .chip.send:disabled { background: none; color: var(--ink); border-style: dashed; opacity: .6; cursor: default; transform: none; }
 .send-note { flex-basis: 100%; text-align: right; }
